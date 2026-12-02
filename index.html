@@ -442,13 +442,19 @@ const dataBonita = id => { const [a,m,d] = id.slice(0,10).split("-").map(Number)
 let mostrarTodas = false;
 function desenharNovas(por){
   const todas = [];
-  for(const a of APPS) for(const n of (por[a.id]||[])) todas.push({a, n});
+  /* a mesma notícia em vários apps (mesmo título) aparece uma vez só, como "Todos os apps" */
+  const porTitulo = {};
+  for(const a of APPS) for(const n of (por[a.id]||[])){
+    const k = n.titulo;
+    if(porTitulo[k]){ porTitulo[k].todos = true; if(n.id > porTitulo[k].n.id) porTitulo[k].n = n; continue; }
+    porTitulo[k] = {a, n}; todas.push(porTitulo[k]);
+  }
   todas.sort((x,y)=> y.n.id.localeCompare(x.n.id));
   const el = document.getElementById("novas");
   if(!todas.length){ el.innerHTML = `<p class="nota">Não consegui buscar as novidades agora. Elas aparecem quando houver internet.</p>`; return; }
   const vistas = mostrarTodas ? todas : todas.slice(0,5);
-  el.innerHTML = vistas.map(({a,n},i)=>`<article class="nova" style="--c:${a.noite?"#B86E0E":a.cor}">
-      <header><img src="${img(a)}" alt=""><b>${fEsc(a.nome)}</b><span>· ${fEsc(dataBonita(n.id))}</span></header>
+  el.innerHTML = vistas.map(({a,n,todos},i)=>`<article class="nova" style="--c:${todos?"var(--ink)":a.noite?"#B86E0E":a.cor}">
+      <header><img src="${todos?"icone.svg":img(a)}" alt=""><b>${todos?"Todos os apps":fEsc(a.nome)}</b><span>· ${fEsc(dataBonita(n.id))}</span></header>
       <h3>${fEsc(n.titulo)}</h3>
       ${i<2 ? `<ul>${(n.itens||[]).map(t=>`<li>${fEsc(t)}</li>`).join("")}</ul>`
             : `<details><summary>Ver o que mudou</summary><ul>${(n.itens||[]).map(t=>`<li>${fEsc(t)}</li>`).join("")}</ul></details>`}
