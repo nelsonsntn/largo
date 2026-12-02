@@ -1,6 +1,6 @@
 /* Service worker do Largo: guarda o aplicativo para funcionar sem internet.
    A versão muda a cada atualização (atualizar.sh), e o cache antigo é descartado. */
-const VERSAO="largo-20261202-033051";
+const VERSAO="largo-20261202-114233";
 const ESSENCIAIS=["./","./index.html","./manifest.webmanifest","./icone.svg","./icone-180.png","./icone-192.png","./icone-512.png","./icone-mascara-512.png",
   ...["clareira","mirante","coxia","oficina","varanda","claraboia","galpao"].map(a=>"./icones/"+a+".svg")];
 /* só cuida do que está dentro do Largo: as páginas dos outros apps (lidas para as Novidades) vão sempre à rede */
