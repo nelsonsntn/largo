@@ -221,7 +221,7 @@ footer{margin:28px 2px 0;color:var(--muted);font-size:14px;text-align:center}
   <div class="chips" role="group" aria-labelledby="pq" id="chips"></div>
   <section class="reco" id="reco" aria-live="polite"></section>
 
-  <div class="f-rot" id="rot-apps">As ruas do Largo</div>
+  <div class="f-rot" id="rot-apps">As ruas do Largo · as tracejadas ainda estão em obras</div>
   <div class="f-mao" id="apps" aria-labelledby="rot-apps"></div>
 
   <div class="f-rot">Novidades</div>
@@ -340,7 +340,37 @@ const APPS = [
    serve:"O Claustro vai reunir as artes liberais, os saberes de quem estuda: ler com atenção, escrever, argumentar, contar e medir.",
    quem:"Quem quer estudar com método, sozinho e no próprio ritmo.",
    como:"Ainda está sendo pensado.",
-   comeco:""}
+   comeco:"", simbolo:'<path d="M4 20V10l8-6 8 6v10M9 20v-6a3 3 0 0 1 6 0v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'},
+  {id:"soleira", nome:"Soleira", rua:"Cuidado", cor:"#7d6a4f", fundo:"#f1ece3", fechado:true, selo:"Em breve",
+   lema:"Cuidar dos outros, na porta de casa e na vida.",
+   serve:"Para quem acompanha os outros: escutar, visitar quem está doente, estar junto no luto, marcar as passagens da vida com ritos laicos e dizer umas palavras diante de uma comunidade.",
+   quem:"Quem cuida de alguém, ou é procurado quando os outros precisam, com ou sem religião.",
+   como:"Ainda está sendo pensado. É o próximo app da fila.",
+   comeco:"", simbolo:'<path d="M3 20h18M6 20V5h12v15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 13h.01" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'},
+  {id:"observatorio", nome:"Observatório", rua:"Experimento", cor:"#3f5e6b", fundo:"#e9eef0", fechado:true, selo:"Um dia",
+   lema:"Experimentos consigo mesmo, com instrumentos.",
+   serve:"O irmão agnóstico do Mirante: em vez da tradição, a lente da ciência. Cada prática é um experimento de uma pessoa só, com uma pergunta, uma medida antes, alguns dias de prática e uma medida depois.",
+   quem:"Quem gosta de testar em si mesmo o que funciona: atenção, criatividade, emoções, sono.",
+   como:"Ainda está sendo pensado.",
+   comeco:"", simbolo:'<circle cx="12" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 11l3-3M12 18v3M8 21h8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'},
+  {id:"poco", nome:"Poço", rua:"Sonhos", cor:"#3d4a6b", fundo:"#e8e9f0", fechado:true, selo:"Um dia",
+   lema:"A noite, os sonhos e o que fica no fundo.",
+   serve:"Um caderno de sonhos e um divã de papel: registrar e lembrar os sonhos, preparar a noite e escrever livremente para se conhecer melhor, sabendo quando é hora de procurar alguém.",
+   quem:"Quem sonha e quer prestar atenção nisso, e quem quer se escutar por escrito.",
+   como:"Ainda está sendo pensado.",
+   comeco:"", simbolo:'<ellipse cx="12" cy="6" rx="7" ry="2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 13a2 2 0 1 0 4 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'},
+  {id:"morada", nome:"Morada", rua:"Casa", cor:"#6b5a3d", fundo:"#f2ede4", fechado:true, selo:"Um dia",
+   lema:"A casa, o dia e os ciclos.",
+   serve:"A vida prática dentro de casa: o bem-estar do lugar onde se mora, o fluxo do dia, um almanaque dos ciclos da natureza e dos ciclos pessoais, e a preparação para os imprevistos (água, despensa, apagão).",
+   quem:"Quem cuida de uma casa, sozinho ou com outras pessoas.",
+   como:"Ainda está sendo pensado.",
+   comeco:"", simbolo:'<path d="M4 11l8-6 8 6M6 9.5V20h12V9.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 20v-5h4v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'},
+  {id:"citera", nome:"Citera", rua:"A dois", cor:"#8a4a5c", fundo:"#f3e8ea", fechado:true, selo:"Um dia",
+   lema:"Descoberta a dois, com curiosidade e sem pressa.",
+   serve:"Práticas para um casal: atenção ao toque, presença, jogo e repertório, sempre com o acordo dos dois.",
+   quem:"Casais adultos.",
+   como:"Ainda está sendo pensado. Tudo vai ficar só no aparelho, com tela discreta.",
+   comeco:"", simbolo:'<path d="M3 17c3-1 5-4 9-4s6 3 9 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 20h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="7" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'}
 ];
 const POR_ID = Object.fromEntries(APPS.map(a=>[a.id,a]));
 
@@ -376,7 +406,7 @@ const corTexto = a => a.noite ? "#EF9F27" : a.cor;
 function cartaApp(a, destaque, apagada){
   const cls = "f-carta app" + (a.fechado?" fechada":"") + (a.noite?" noite":"") + (destaque?" destaque":"") + (apagada?" apagada":"");
   const emb = a.fechado
-    ? `<span class="claustro-emb">${fSvg('<path d="M4 20V10l8-6 8 6v10M9 20v-6a3 3 0 0 1 6 0v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>')}</span>`
+    ? `<span class="claustro-emb">${fSvg(a.simbolo)}</span>`
     : `<img src="${img(a)}" alt="" width="110" height="110">`;
   return `<button type="button" class="${cls}" style="--c:${a.noite?"#EF9F27":a.cor};--fundo:${a.fundo}" onclick="abrirFicha('${a.id}')" aria-label="${fEsc(a.nome+": "+a.lema+(a.selo?" ("+a.selo+")":""))}">
     <span class="fc-canto"><span>${fEsc(a.rua)}</span></span>
