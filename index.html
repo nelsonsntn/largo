@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ebe7df" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17191b" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="O Largo reúne os apps da família: Clareira, Mirante, Coxia, Oficina, Varanda, Galpão e Claraboia.">
+<title>Largo</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Largo">
+<style>
+:root{
+  --bg:#ebe7df;--paper:#f7f5f0;--ink:#1f2326;--muted:#5d625f;--line:#d6d1c6;--pedra:#d9d3c7;
+  --f-bg:var(--bg);--f-paper:var(--paper);--f-ink:var(--ink);--f-muted:var(--muted);--f-line:var(--line);
+  --f-acento:var(--ink);--f-acento-texto:var(--paper);--f-sombra:0 1px 2px rgba(31,35,38,.08),0 6px 18px rgba(31,35,38,.07);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#17191b;--paper:#212427;--ink:#ece8df;--muted:#a3a59f;--line:#383c40;--pedra:#2a2e31;
+    --f-sombra:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.3)}
+}
+/*FAMILIA-CSS-INICIO*/
+/* =====================================================================
+   FAMÍLIA DOS APPS (Clareira, Mirante, Coxia, Oficina)
+   Arquivo-mestre: Projetos Claude/familia/familia.css
+   É copiado para dentro de cada app por familia/aplicar.py, entre as
+   marcas FAMILIA-CSS. Não edite a cópia dentro do app: edite aqui e rode
+   o script de novo.
+   Cada app define, antes deste bloco, as variáveis:
+     --f-bg --f-paper --f-ink --f-muted --f-line --f-acento --f-acento-texto --f-sombra
+   ===================================================================== */
+:root{--f-serif:Fraunces,Georgia,serif;--f-sans:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;--f-ouro:#b98a3a}
+
+/* ---------- cabeçalho: nome, subtítulo e ⚙ ---------- */
+.f-cab{position:relative;margin:0 0 12px}
+.f-cab h1{font-family:var(--f-serif);font-weight:600;letter-spacing:-.01em;font-size:clamp(28px,6vw,34px);line-height:1.1;margin:0;padding-right:52px;color:var(--f-ink)}
+.f-cab p{margin:4px 0 0;color:var(--f-muted);font-size:15px;line-height:1.35;padding-right:52px}
+.f-cfg{position:absolute;top:0;right:0;width:42px;height:42px;padding:0;border-radius:999px;border:1px solid var(--f-line);background:var(--f-paper);color:var(--f-ink);font-size:21px;line-height:1;cursor:pointer}
+.f-cfg[aria-current="page"]{background:var(--f-ink);color:var(--f-paper)}
+
+/* ---------- abas em pílula ---------- */
+.f-abas{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:var(--f-paper);border:1px solid var(--f-line);border-radius:999px;padding:4px;margin:0 0 12px}
+.f-abas button{border:0;background:none;color:var(--f-muted);font:inherit;font-family:var(--f-sans);font-weight:600;font-size:15px;padding:8px 4px;border-radius:999px;cursor:pointer;white-space:nowrap;-webkit-text-fill-color:currentColor}
+.f-abas button[aria-selected="true"]{background:var(--f-ink);color:var(--f-paper)}
+@media (max-width:400px){.f-abas button{font-size:14px;padding:8px 2px}}
+
+/* ---------- faixa de socorro ---------- */
+.f-socorro{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;font:inherit;text-align:left;border-radius:12px;padding:10px 14px;margin:0 0 14px;cursor:pointer;border:1px solid color-mix(in srgb,var(--f-sc) 50%,transparent);background:color-mix(in srgb,var(--f-sc) 15%,var(--f-paper));color:var(--f-ink)}
+.f-socorro b{font-weight:600}
+.f-socorro small{display:block;color:var(--f-muted);font-size:13px}
+.f-socorro>span:last-child{font-size:22px;color:var(--f-sc)}
+
+/* ---------- linha do dia e rótulos ---------- */
+.f-dia{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;justify-content:space-between;margin:4px 2px 10px}
+.f-dia h2{font-family:var(--f-serif);font-weight:600;font-size:20px;margin:0}
+.f-dia span{color:var(--f-muted);font-size:14px}
+.f-rot{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--f-muted);font-weight:600;margin:18px 2px 8px}
+
+/* ---------- cartas (as mesmas da Clareira, só a frente) ---------- */
+.f-mao{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:14px;margin:0 0 14px}
+.f-mao.mini{grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px}
+.f-mao.mini .f-carta{padding:10px 8px 7px}
+.f-mao.mini .fc-canto{font-size:11px}
+.f-slot{display:flex;flex-direction:column;gap:5px;min-width:0}
+.f-slot>small{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--f-muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.f-carta{position:relative;aspect-ratio:2/3;width:100%;border-radius:14px;background:var(--f-paper);border:1px solid var(--f-line);box-shadow:var(--f-sombra);display:flex;flex-direction:column;padding:12px 11px 9px;overflow:hidden;cursor:pointer;text-align:center;color:var(--f-ink);font:inherit;font-family:var(--f-sans);-webkit-text-fill-color:currentColor;transition:transform .15s}
+.f-carta:hover{transform:translateY(-2px)}
+.f-carta:focus-visible{outline:3px solid var(--f-ouro);outline-offset:2px}
+.f-carta::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--c)}
+.fc-canto{display:flex;justify-content:space-between;align-items:center;gap:6px;color:var(--c);font-weight:600;font-size:12px;text-align:right;line-height:1.15}
+.fc-canto svg{width:18px;height:18px;flex:none}
+.fc-emb{flex:1;display:flex;align-items:center;justify-content:center;color:var(--c);min-height:0}
+.fc-emb svg{width:46%;max-width:80px;max-height:100%;opacity:.9}
+.f-carta h3{font-family:var(--f-serif);font-weight:600;margin:0;font-size:16px;line-height:1.15;letter-spacing:-.01em}
+.fc-sub{font-size:10.5px;color:var(--c);font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-top:4px;line-height:1.25}
+.fc-meta{font-size:11.5px;color:var(--f-muted);margin-top:3px}
+.fc-passo{font-size:11px;line-height:1.3;color:var(--f-muted);margin-top:4px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.fc-dots{letter-spacing:1px;font-size:10px;color:var(--c);margin-top:4px}
+.f-mao.mini .f-carta h3{font-size:14px}
+.f-mao.mini .fc-passo{display:none}
+.f-carta.feita{filter:saturate(.4)}
+.f-carta.feita>*{opacity:.75}
+.f-carta.feita::after{content:"✓";position:absolute;right:10px;bottom:4px;font-size:20px;color:var(--c);font-weight:700}
+.f-carta.fechada{cursor:default;box-shadow:none;background:transparent;border-style:dashed}
+.f-carta.fechada>*{opacity:.5}
+.f-carta.fechada:hover{transform:none}
+.f-carta.destaque{outline:2px solid var(--c);outline-offset:2px}
+
+/* ---------- ficha (abre ao tocar numa carta) ---------- */
+dialog.f-ficha{border:0;border-radius:18px;padding:0;max-width:580px;width:calc(100% - 28px);max-height:calc(100% - 28px);background:var(--f-paper);color:var(--f-ink);box-shadow:0 20px 60px rgba(0,0,0,.35);font-family:var(--f-sans)}
+dialog.f-ficha[open]{display:flex;flex-direction:column}
+dialog.f-ficha::backdrop{background:rgba(20,16,12,.55)}
+.ff-head{padding:20px 22px 14px;border-bottom:1px solid var(--f-line);position:relative;flex:none}
+.ff-head::before{content:"";position:absolute;left:0;top:0;right:0;height:6px;background:var(--c)}
+.ff-kicker{color:var(--c);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;display:flex;gap:8px;align-items:center}
+.ff-kicker svg{width:18px;height:18px}
+.ff-head h2{font-family:var(--f-serif);font-weight:600;margin:4px 0 6px;font-size:26px;line-height:1.15}
+.ff-info{display:flex;flex-wrap:wrap;gap:6px;color:var(--f-muted);font-size:14px;align-items:center}
+.ff-pill{font-size:12px;border:1px solid var(--f-line);border-radius:999px;padding:1px 9px;color:var(--f-muted)}
+.ff-pill.on{border-color:var(--c);color:var(--c);font-weight:600}
+.ff-body{padding:16px 22px 8px;overflow:auto;flex:1 1 auto}
+.ff-body p{margin:0 0 12px}
+.ff-body ol,.ff-body ul{padding-left:22px;margin:0 0 14px}
+.ff-body li{margin-bottom:6px}
+.ff-nota{border-left:3px solid var(--c);padding:6px 10px;background:color-mix(in srgb,var(--c) 9%,transparent);border-radius:0 8px 8px 0;margin-bottom:10px;font-size:15px}
+.ff-nota b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+.ff-foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding:12px 22px 18px;flex:none}
+.ff-foot button{margin:0}
+/*FAMILIA-CSS-FIM*/
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-sans);font-size:17px;line-height:1.5}
+button{font:inherit;color:inherit}
+main{max-width:860px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 18px calc(40px + env(safe-area-inset-bottom))}
+
+/* calçada: a faixa de ondas no alto */
+.calcada{height:34px;margin:0 -18px 18px;background-color:var(--pedra);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='34'%3E%3Cpath d='M-20 22q20-16 40 0t40 0t40 0t40 0' fill='none' stroke='%231f2326' stroke-width='7' stroke-linecap='round' opacity='.85'/%3E%3C/svg%3E");
+  background-repeat:repeat-x;background-position:center}
+@media (prefers-color-scheme:dark){.calcada{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='34'%3E%3Cpath d='M-20 22q20-16 40 0t40 0t40 0t40 0' fill='none' stroke='%23ece8df' stroke-width='7' stroke-linecap='round' opacity='.55'/%3E%3C/svg%3E")}}
+@media (min-width:860px){.calcada{border-radius:0 0 14px 14px;margin:-18px 0 22px}}
+.f-cab h1{font-size:clamp(34px,8vw,44px)}
+.f-cab p{font-size:17px;max-width:36em}
+
+/* pergunta rápida */
+.pergunta{font-family:var(--f-serif);font-weight:600;font-size:21px;margin:22px 2px 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chip{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:600;font-size:15px;color:var(--ink);-webkit-text-fill-color:currentColor}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip:focus-visible{outline:3px solid var(--f-ouro);outline-offset:2px}
+
+/* recomendação */
+.reco{display:none;margin:0 0 8px}
+.reco.on{display:grid;gap:10px}
+.sug{position:relative;display:grid;grid-template-columns:64px 1fr;gap:4px 14px;align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;box-shadow:var(--f-sombra);overflow:hidden}
+.sug::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c)}
+.sug img{width:64px;height:64px;border-radius:15px;display:block}
+.sug .rot{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--c)}
+.sug h3{font-family:var(--f-serif);font-weight:600;font-size:22px;line-height:1.15;margin:0}
+.sug p{margin:4px 0 0;font-size:16px}
+.sug .acoes{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.sug.menor{grid-template-columns:44px 1fr;padding:12px 14px;box-shadow:none}
+.sug.menor img{width:44px;height:44px;border-radius:11px}
+.sug.menor h3{font-size:18px}
+.sug.menor p{font-size:15px}
+@media (prefers-color-scheme:dark){.sug .rot{color:color-mix(in srgb,var(--c) 55%,#fff)}}
+
+.bt{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:8px 16px;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.bt.cheio{background:var(--c,var(--ink));border-color:var(--c,var(--ink));color:#fff}
+.bt:focus-visible{outline:3px solid var(--f-ouro);outline-offset:2px}
+@media (prefers-color-scheme:dark){.bt.cheio{background:color-mix(in srgb,var(--c,#888) 80%,#000);border-color:transparent}}
+
+/* cartas dos apps: o papel de cada carta é o fundo do próprio app */
+.f-mao{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.app.f-carta{background:var(--fundo);color:var(--tinta,#1f2326);padding:12px 12px 12px}
+.app .fc-emb img{width:62%;max-width:110px;border-radius:22%;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.app .fc-canto{justify-content:flex-start}
+.app .fc-sub{text-transform:none;letter-spacing:0;font-weight:400;font-size:13px;color:inherit;opacity:.8;line-height:1.3}
+.app .selo{position:absolute;top:10px;right:10px;font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:1px 8px;background:var(--c);color:#fff}
+.app.fechada .fc-emb img{filter:grayscale(1);opacity:.5}
+.app.apagada{opacity:.45;filter:saturate(.4)}
+.app.destaque{outline:3px solid var(--c);outline-offset:3px}
+@media (prefers-color-scheme:dark){
+  .app.f-carta{background:color-mix(in srgb,var(--fundo) 10%,var(--paper));color:var(--ink)}
+  .app .fc-canto{color:color-mix(in srgb,var(--c) 55%,#fff)}
+}
+.app.noite.f-carta{background:#141312;color:#f1e8d8}
+.app.noite .fc-canto{color:#EF9F27}
+.claustro-emb{width:62%;max-width:110px;aspect-ratio:1;border-radius:22%;border:2px dashed currentColor;display:flex;align-items:center;justify-content:center;opacity:.5}
+.claustro-emb svg{width:46%}
+
+/* ficha do app */
+.ficha-app h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--c);margin:14px 0 4px}
+.ficha-app h4:first-child{margin-top:0}
+.ficha-app p{margin:0 0 8px}
+.ficha-app .aviso{border-left:3px solid var(--c);padding:6px 10px;background:color-mix(in srgb,var(--c) 9%,transparent);border-radius:0 8px 8px 0;margin:4px 0 10px;font-size:15px}
+@media (prefers-color-scheme:dark){.ficha-app h4{color:color-mix(in srgb,var(--c) 55%,#fff)}}
+.ff-foot a.bt.cheio{margin:0}
+dialog.f-ficha .ff-foot>button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 16px;font-weight:600;cursor:pointer}
+
+/* novidades */
+.novas{display:grid;gap:10px}
+.nova{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px 10px 20px;overflow:hidden}
+.nova::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
+.nova header{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.nova header img{width:22px;height:22px;border-radius:6px}
+.nova header b{color:var(--ink)}
+.nova h3{font-family:var(--f-serif);font-weight:600;font-size:18px;margin:4px 0 2px;line-height:1.25}
+.nova ul{margin:4px 0 4px;padding-left:20px;font-size:15px}
+.nova li{margin-bottom:3px}
+.nova details summary{cursor:pointer;font-size:14px;color:var(--muted);font-weight:600}
+.nova.fechada ul{display:none}
+.mais-novas{justify-self:start}
+.nota{color:var(--muted);font-size:14px;margin:6px 2px}
+
+/* como funcionam */
+.como{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.como div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.como b{display:block;font-family:var(--f-serif);font-weight:600;font-size:17px;margin-bottom:2px}
+.como p{margin:0;font-size:15px;color:var(--muted)}
+footer{margin:28px 2px 0;color:var(--muted);font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+<main>
+  <div class="calcada" aria-hidden="true"></div>
+  <header class="f-cab">
+    <h1>Largo</h1>
+    <p>Daqui saem as ruas para todos os apps: movimento, contemplação, teatro, trabalho, jogos e ofícios. Escolha uma rua, ou diga o que você quer agora.</p>
+  </header>
+
+  <h2 class="pergunta" id="pq">O que você quer agora?</h2>
+  <div class="chips" role="group" aria-labelledby="pq" id="chips"></div>
+  <section class="reco" id="reco" aria-live="polite"></section>
+
+  <div class="f-rot" id="rot-apps">As ruas do Largo</div>
+  <div class="f-mao" id="apps" aria-labelledby="rot-apps"></div>
+
+  <div class="f-rot">Novidades</div>
+  <div class="novas" id="novas"><p class="nota">Buscando as novidades de cada app…</p></div>
+
+  <div class="f-rot">Como os apps funcionam</div>
+  <div class="como">
+    <div><b>Sem conta e sem propaganda</b><p>Basta abrir. Não há cadastro, senha nem anúncio.</p></div>
+    <div><b>O que é seu fica no aparelho</b><p>Notas, diários e fotos ficam só no celular ou computador onde você usa. Cada app tem um jeito de exportar uma cópia.</p></div>
+    <div><b>Funcionam sem internet</b><p>Depois da primeira abertura, os apps continuam funcionando mesmo offline.</p></div>
+    <div><b>Dá para instalar</b><p>No celular, abra o app e use “Adicionar à tela inicial” (no iPhone, pelo botão Compartilhar). Ele ganha ícone próprio.</p></div>
+  </div>
+
+  <footer>Largo · feito com calma, atualizado aos poucos.</footer>
+</main>
+
+<script>
+/*FAMILIA-JS-INICIO*/
+/* =====================================================================
+   FAMÍLIA DOS APPS: funções comuns (cartas e ficha).
+   Arquivo-mestre: Projetos Claude/familia/familia.js, copiado para cada
+   app por familia/aplicar.py entre as marcas FAMILIA-JS.
+   ===================================================================== */
+const fEsc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fSvg = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d||""}</svg>`;
+const fDots = (n, de=3) => n ? "●".repeat(Math.min(n,de)) + "○".repeat(Math.max(0,de-n)) : "";
+
+/* Uma carta. o = {c:cor, icone:svg, naipe, num, titulo, sub, meta, passo, nivel, de, feita, fechada, destaque, acao:"código onclick", rotulo} */
+function fCarta(o){
+  const cls = "f-carta" + (o.feita?" feita":"") + (o.fechada?" fechada":"") + (o.destaque?" destaque":"");
+  const tag = o.fechada ? "div" : "button";
+  const acao = (!o.fechada && o.acao) ? ` onclick="${fEsc(o.acao)}"` : "";
+  const aria = ` aria-label="${fEsc((o.naipe?o.naipe+": ":"")+o.titulo+(o.feita?" (feita)":"")+(o.fechada?" (fechada)":""))}"`;
+  const carta = `<${tag} class="${cls}" style="--c:${o.c}"${tag==="button"?' type="button"':""}${acao}${aria}>
+    <span class="fc-canto">${fSvg(o.icone)}<span>${fEsc(o.naipe||"")}${o.num!=null?" "+fEsc(o.num):""}</span></span>
+    <span class="fc-emb">${o.fechada?fSvg('<rect x="6" y="11" width="12" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 11V8a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/>'):fSvg(o.icone)}</span>
+    <h3>${fEsc(o.titulo)}</h3>
+    ${o.sub?`<span class="fc-sub">${fEsc(o.sub)}</span>`:""}
+    ${o.meta?`<span class="fc-meta">${fEsc(o.meta)}</span>`:""}
+    ${o.passo?`<span class="fc-passo">${fEsc(o.passo)}</span>`:""}
+    ${o.nivel?`<span class="fc-dots">${fDots(o.nivel,o.de||3)}</span>`:""}
+  </${tag}>`;
+  return o.rotulo!=null ? `<div class="f-slot"><small>${fEsc(o.rotulo)}</small>${carta}</div>` : carta;
+}
+
+/* A ficha. o = {c, icone, kicker, titulo, info:[texto ou {t, on}], corpo:html, botoes:html} */
+function fFicha(o){
+  let d = document.getElementById("f-ficha");
+  if(!d){
+    d = document.createElement("dialog"); d.id = "f-ficha"; d.className = "f-ficha";
+    d.addEventListener("click", e => { if(e.target === d) d.close(); });
+    document.body.appendChild(d);
+  }
+  d.style.setProperty("--c", o.c);
+  d.setAttribute("aria-label", o.titulo);
+  d.innerHTML = `<div class="ff-head"><div class="ff-kicker">${fSvg(o.icone)}<span>${fEsc(o.kicker||"")}</span></div>
+    <h2>${fEsc(o.titulo)}</h2>
+    ${o.info&&o.info.length?`<div class="ff-info">${o.info.map(x=>typeof x==="string"?`<span>${fEsc(x)}</span>`:`<span class="ff-pill${x.on?" on":""}">${fEsc(x.t)}</span>`).join("")}</div>`:""}</div>
+    <div class="ff-body">${o.corpo||""}</div>
+    <div class="ff-foot">${o.botoes||""}<button type="button" class="${o.classeFechar||""}" onclick="fFechar()">Fechar</button></div>`;
+  if(!d.open) d.showModal();
+  d.querySelector(".ff-body").scrollTop = 0;
+}
+function fFechar(){ const d = document.getElementById("f-ficha"); if(d && d.open) d.close(); }
+/*FAMILIA-JS-FIM*/
+
+const BASE = "https://nelsonsntn.github.io/";
+
+/* Cada app: cor (acento), fundo (o fundo do próprio app), rua (o naipe no canto da carta) e os textos da ficha. */
+const APPS = [
+  {id:"clareira", nome:"Clareira", rua:"Corpo", cor:"#3d5a4a", fundo:"#f3ede2",
+   lema:"Movimento natural, sorteado em cartas.",
+   serve:"Uma prática diária de movimento natural. O app tira as cartas do dia, e você se mexe com elas: no chão, de pé, sozinho, em casa ou ao ar livre.",
+   quem:"Qualquer adulto que queira se mexer todo dia, sem academia e sem equipamento.",
+   como:"A Tiragem do dia mostra as cartas já sorteadas. Antes de começar, dá para ajustar a tiragem ao tempo e ao corpo que você tem hoje. Cada carta abre uma ficha com o passo a passo.",
+   comeco:"Abra e faça a Tiragem do dia. Se tiver pouco tempo, ajuste a tiragem antes de começar."},
+  {id:"mirante", nome:"Mirante", rua:"Contemplação", cor:"#7a5a2e", fundo:"#e4eee1",
+   lema:"Práticas contemplativas, com ou sem fé.",
+   serve:"Exercícios espirituais da filosofia antiga e de várias tradições: atenção, exame do dia, leitura lenta, preparação para as dificuldades. Para fazer com ou sem religião.",
+   quem:"Adultos que querem uma prática interior regular, com fontes antigas e sem doutrina.",
+   como:"Quatro abas: Hoje (as práticas do dia, de manhã e à noite), Caminho (o percurso, que se abre aos poucos), Caderno (o que você escreve) e Estante (textos antigos com os originais).",
+   comeco:"Comece pela Porta: catorze dias de práticas curtas. Com dez dias praticados, o Caminho se abre."},
+  {id:"coxia", nome:"Coxia", rua:"Expressão", cor:"#791F1F", fundo:"#141312", noite:true,
+   lema:"Um teatro vazio para ensaiar com o corpo.",
+   serve:"Expressão corporal, criatividade e descarga. É um ensaio que nunca vira estreia: ninguém assiste. Serve também para pôr para fora a raiva, a tensão ou a tristeza.",
+   quem:"Adultos sozinhos e grupos. Há um modo Direção para quem conduz outras pessoas.",
+   como:"A sessão corre em tela escura, guiada por voz (o Ponto) ou por sinos e texto (a Rubrica), em três durações. As abas são Palco, Trilhas, Repertório e Diário. A faixa “Preciso descarregar” fica sempre à mão.",
+   comeco:"A Coxia: oito sessões curtas para perder a vergonha. Se precisar descarregar agora, use a faixa “Preciso descarregar”: Camarim, Briga de palco ou Lamento."},
+  {id:"oficina", nome:"Oficina", rua:"Trabalho", cor:"#2f5d8a", fundo:"#dde8f3",
+   lema:"Ferramentas do ofício, e um Plantão para as horas difíceis.",
+   serve:"Habilidades de quem trabalha (tempo, gente, corpo, fazer bem-feito, aprender) e socorro para as situações difíceis do trabalho.",
+   quem:"Quem trabalha, em qualquer ofício. Há um modo Mutirão para grupos que se organizam juntos.",
+   como:"A Bancada acompanha o dia (manhã, tarefa e noite). Ferramentas tem treze trilhas em degraus. A Caixa guarda o que você monta, e o Caderno guarda os dias e os casos. O Plantão tem dez situações difíceis e uma tela de Ajuda.",
+   comeco:"Comece pela Porta: sete práticas, P1 a P7. Se o dia já está difícil, vá direto ao Plantão."},
+  {id:"varanda", nome:"Varanda", rua:"Convívio", cor:"#a5492f", fundo:"#f4e5dd",
+   lema:"Jogos para jogar junto, na mesma mesa.",
+   serve:"Jogos presenciais para família e amigos: conhecer, expressar, cooperar, negociar, desconfiar e disputar. O celular passa de mão em mão; quem dá o retorno são as pessoas, não o app.",
+   quem:"Famílias e grupos de amigos, de duas pessoas a uma mesa cheia. Alguns jogos pedem feijões, papeizinhos ou lápis.",
+   como:"Na aba Noite, o app monta a sequência (aquecer, aprofundar, fechar). Jogos traz todos os jogos, por naipe. Mesa guarda quem está jogando e equilibra as vozes.",
+   comeco:"Abra a aba Noite, diga quem está na mesa e deixe o app montar a sequência."},
+  {id:"claraboia", nome:"Claraboia", rua:"Belas artes", cor:"#5b4b8a", fundo:"#f5f2ea",
+   lema:"Belas artes, aprendidas fazendo.",
+   serve:"Um ateliê iluminado por claraboias. A primeira sala é o Desenho; Pintura, Escultura, Fotografia e Cinema virão depois.",
+   quem:"Quem quer aprender a desenhar do zero, ou voltar a desenhar, com lápis e papel.",
+   como:"A Bancada mostra a folha do dia, e o Ateliê guarda as salas e as escadas. A Gaveta guarda as folhas, com nota e foto opcional, só no aparelho. As rodadas avisam por sinal sonoro, então dá para desenhar sem olhar a tela.",
+   comeco:"Comece pela Porta: as sete primeiras folhas. Você só precisa de lápis e papel."},
+  {id:"galpao", nome:"Galpão", rua:"Mãos", cor:"#4b5563", fundo:"#e6e6e2", selo:"Em reforma",
+   lema:"Artes mecânicas, aprendidas fazendo.",
+   serve:"Montar, consertar e inventar com as mãos. O Galpão está sendo refeito para as artes mecânicas, e a primeira ala será Engenhocas: estruturas, alavancas, rodas e transmissões, com sucata.",
+   quem:"Quem gosta de mexer em coisas e quer aprender a construir.",
+   como:"Por enquanto, o Galpão ainda mostra a antiga ala de Desenho, que se mudou para a Claraboia. A nova versão chega em breve.",
+   aviso:"O Desenho agora mora na Claraboia. Quem quer desenhar deve ir para lá.",
+   comeco:"Enquanto as Engenhocas não chegam, desenhar na Claraboia é um bom treino de olho e mão."},
+  {id:"claustro", nome:"Claustro", rua:"Estudo", cor:"#6b6658", fundo:"#efece4", fechado:true, selo:"Em breve",
+   lema:"Artes liberais: ler, escrever, argumentar, contar, medir.",
+   serve:"O Claustro vai reunir as artes liberais, os saberes de quem estuda: ler com atenção, escrever, argumentar, contar e medir.",
+   quem:"Quem quer estudar com método, sozinho e no próprio ritmo.",
+   como:"Ainda está sendo pensado.",
+   comeco:""}
+];
+const POR_ID = Object.fromEntries(APPS.map(a=>[a.id,a]));
+
+/* A pergunta rápida: cada opção sugere um app (e um lugar por onde começar) e, às vezes, um segundo. */
+const DESEJOS = [
+  {id:"mexer", t:"Me mexer", sug:[
+    {app:"clareira", txt:"A Tiragem do dia já está pronta: são algumas cartas de movimento, e você ajusta ao tempo que tem."},
+    {app:"coxia", txt:"Se quiser brincar com o corpo, em vez de treinar: uma sessão curta da Coxia."}]},
+  {id:"calma", t:"Parar e pensar com calma", sug:[
+    {app:"mirante", txt:"Comece pela Porta: catorze dias de práticas curtas, de manhã e à noite."}]},
+  {id:"descarregar", t:"Pôr para fora", sug:[
+    {app:"coxia", txt:"Use a faixa “Preciso descarregar”, logo abaixo das abas: Camarim (sacudir a agitação), Briga de palco (raiva) ou Lamento (tristeza)."}]},
+  {id:"trabalho", t:"Trabalhar melhor", sug:[
+    {app:"oficina", txt:"Comece pela Porta (P1 a P7). Depois, a Bancada acompanha o seu dia de trabalho."}]},
+  {id:"dificil", t:"Passar por uma hora difícil", sug:[
+    {app:"oficina", txt:"Se a dificuldade é no trabalho, o Plantão tem dez situações (antes de uma conversa difícil, depois de uma bronca, coisa demais, errei feio, esgotamento…) e uma tela de Ajuda."},
+    {app:"coxia", txt:"Se precisa soltar o que ficou preso no corpo: Camarim, Briga de palco ou Lamento."},
+    {app:"mirante", txt:"Se precisa de chão e perspectiva: as trilhas temáticas, no alto da aba Hoje do Mirante."}]},
+  {id:"jogar", t:"Jogar com gente", sug:[
+    {app:"varanda", txt:"Na aba Noite, diga quem está na mesa e deixe o app montar a sequência."}]},
+  {id:"desenhar", t:"Desenhar", sug:[
+    {app:"claraboia", txt:"Comece pela Porta: as sete primeiras folhas. Basta lápis e papel."}]},
+  {id:"maos", t:"Construir com as mãos", sug:[
+    {app:"galpao", txt:"O Galpão está em reforma: a ala Engenhocas está em preparo."},
+    {app:"claraboia", txt:"Enquanto isso, desenhar na Claraboia é um bom treino de olho e mão."}]}
+];
+
+const url = a => BASE + a.id + "/";
+const img = a => `icones/${a.id}.svg`;
+const corTexto = a => a.noite ? "#EF9F27" : a.cor;
+
+/* ---------- cartas ---------- */
+function cartaApp(a, destaque, apagada){
+  const cls = "f-carta app" + (a.fechado?" fechada":"") + (a.noite?" noite":"") + (destaque?" destaque":"") + (apagada?" apagada":"");
+  const emb = a.fechado
+    ? `<span class="claustro-emb">${fSvg('<path d="M4 20V10l8-6 8 6v10M9 20v-6a3 3 0 0 1 6 0v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>')}</span>`
+    : `<img src="${img(a)}" alt="" width="110" height="110">`;
+  return `<button type="button" class="${cls}" style="--c:${a.noite?"#EF9F27":a.cor};--fundo:${a.fundo}" onclick="abrirFicha('${a.id}')" aria-label="${fEsc(a.nome+": "+a.lema+(a.selo?" ("+a.selo+")":""))}">
+    <span class="fc-canto"><span>${fEsc(a.rua)}</span></span>
+    ${a.selo?`<span class="selo">${fEsc(a.selo)}</span>`:""}
+    <span class="fc-emb">${emb}</span>
+    <h3>${fEsc(a.nome)}</h3>
+    <span class="fc-sub">${fEsc(a.lema)}</span>
+  </button>`;
+}
+let desejo = null;
+function desenharApps(){
+  const marcados = desejo ? DESEJOS.find(d=>d.id===desejo).sug.map(s=>s.app) : [];
+  document.getElementById("apps").innerHTML = APPS.map(a =>
+    cartaApp(a, marcados.includes(a.id), marcados.length && !marcados.includes(a.id))).join("");
+}
+
+/* ---------- ficha ---------- */
+function abrirFicha(id){
+  const a = POR_ID[id];
+  const corpo = `<div class="ficha-app">
+    ${a.aviso?`<p class="aviso">${fEsc(a.aviso)}</p>`:""}
+    <h4>Para que serve</h4><p>${fEsc(a.serve)}</p>
+    <h4>Para quem</h4><p>${fEsc(a.quem)}</p>
+    <h4>Como é usar</h4><p>${fEsc(a.como)}</p>
+    ${a.comeco?`<h4>Por onde começar</h4><p>${fEsc(a.comeco)}</p>`:""}
+  </div>`;
+  fFicha({c:corTexto(a), icone:"", kicker:a.rua, titulo:a.nome, info:[a.lema].concat(a.selo?[{t:a.selo,on:true}]:[]),
+    corpo, botoes: a.fechado ? "" : `<a class="bt cheio" style="--c:${a.cor}" href="${url(a)}">Abrir ${fEsc(a.nome)} →</a>`});
+}
+
+/* ---------- pergunta rápida ---------- */
+function desenharChips(){
+  document.getElementById("chips").innerHTML = DESEJOS.map(d =>
+    `<button type="button" class="chip" aria-pressed="${desejo===d.id}" onclick="escolher('${d.id}')">${fEsc(d.t)}</button>`).join("");
+}
+function escolher(id){
+  desejo = (desejo===id) ? null : id;
+  desenharChips(); desenharApps();
+  const r = document.getElementById("reco");
+  if(!desejo){ r.className="reco"; r.innerHTML=""; return; }
+  const d = DESEJOS.find(x=>x.id===id);
+  r.innerHTML = d.sug.map((s,i)=>{
+    const a = POR_ID[s.app];
+    return `<article class="sug${i?" menor":""}" style="--c:${a.cor}">
+      <img src="${img(a)}" alt="">
+      <div><div class="rot">${i?"Ou então":"Por onde começar"}</div><h3>${fEsc(a.nome)}</h3><p>${fEsc(s.txt)}</p></div>
+      ${i?"":`<div class="acoes"><a class="bt cheio" href="${url(a)}">Abrir ${fEsc(a.nome)} →</a><button type="button" class="bt" onclick="abrirFicha('${a.id}')">Saber mais</button></div>`}
+    </article>`;}).join("");
+  r.className = "reco on";
+}
+
+/* ---------- novidades: lidas direto do index.html de cada app ---------- */
+const CHAVE_NOTI = "largo-noticias";
+function lerNoticias(html){
+  const m = html.match(/\nconst NOTICIAS\s*=\s*(\[[\s\S]*?\n\]);/);
+  if(!m) return [];
+  try{
+    const lista = Function('"use strict";return (' + m[1] + ")")();
+    return Array.isArray(lista) ? lista.filter(n=>n && n.id && n.titulo) : [];
+  }catch(e){ return []; }
+}
+const dataBonita = id => { const [a,m,d] = id.slice(0,10).split("-").map(Number); return new Date(a,m-1,d).toLocaleDateString("pt-BR",{day:"numeric",month:"long"}); };
+let mostrarTodas = false;
+function desenharNovas(por){
+  const todas = [];
+  for(const a of APPS) for(const n of (por[a.id]||[])) todas.push({a, n});
+  todas.sort((x,y)=> y.n.id.localeCompare(x.n.id));
+  const el = document.getElementById("novas");
+  if(!todas.length){ el.innerHTML = `<p class="nota">Não consegui buscar as novidades agora. Elas aparecem quando houver internet.</p>`; return; }
+  const vistas = mostrarTodas ? todas : todas.slice(0,5);
+  el.innerHTML = vistas.map(({a,n},i)=>`<article class="nova" style="--c:${a.noite?"#B86E0E":a.cor}">
+      <header><img src="${img(a)}" alt=""><b>${fEsc(a.nome)}</b><span>· ${fEsc(dataBonita(n.id))}</span></header>
+      <h3>${fEsc(n.titulo)}</h3>
+      ${i<2 ? `<ul>${(n.itens||[]).map(t=>`<li>${fEsc(t)}</li>`).join("")}</ul>`
+            : `<details><summary>Ver o que mudou</summary><ul>${(n.itens||[]).map(t=>`<li>${fEsc(t)}</li>`).join("")}</ul></details>`}
+    </article>`).join("")
+    + (todas.length>5 ? `<button type="button" class="bt mais-novas" onclick="mostrarTodas=!mostrarTodas;desenharNovas(ultimas)">${mostrarTodas?"Mostrar menos":"Ver todas as novidades ("+todas.length+")"}</button>` : "");
+}
+let ultimas = {};
+async function buscarNovas(){
+  try{ const c = JSON.parse(localStorage.getItem(CHAVE_NOTI)||"null"); if(c && c.por){ ultimas = c.por; desenharNovas(ultimas); } }catch(e){}
+  const res = await Promise.all(APPS.filter(a=>!a.fechado).map(a =>
+    fetch(url(a) + "index.html", {cache:"no-cache"}).then(r => r.ok ? r.text() : Promise.reject())
+      .then(t => [a.id, lerNoticias(t)]).catch(() => [a.id, null])));
+  let mudou = false;
+  for(const [id, lista] of res) if(lista){ ultimas[id] = lista; mudou = true; }
+  if(mudou){ try{ localStorage.setItem(CHAVE_NOTI, JSON.stringify({quando:new Date().toISOString(), por:ultimas})); }catch(e){} }
+  desenharNovas(ultimas);
+}
+
+desenharChips(); desenharApps(); buscarNovas();
+if("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>
