@@ -341,12 +341,12 @@ const APPS = [
    quem:"Autodidatas de todas as idades: quem estuda sozinho para uma prova, um idioma, um curso ou um livro difícil.",
    como:"O Pátio mostra o que vence hoje (as voltas e as caixas de cartões) e a cela sugerida, um tempo de estudo com o celular quieto. O Caderno guarda os seus trechos e notas, só no aparelho. O botão Travei ajuda quando o estudo empaca.",
    comeco:"Comece pela Porta: sete primeiras lições. Tenha à mão caderno, lápis, cartões de papel e algo que queira estudar de verdade."},
-  {id:"jardim", nome:"Jardim", rua:"Vida em comum", cor:"#7d6a4f", fundo:"#f1ece3", fechado:true, selo:"Em breve",
+  {id:"jardim", nome:"Jardim", rua:"Vida em comum", cor:"#7d6a4f", fundo:"#f1ece3", selo:"Novo",
    lema:"A vida em comum, sem medo dos deuses nem da morte.",
-   serve:"O que a religião costuma dar, para quem vive sem ela: festas do ano, ritos para nascer, casar e se despedir, consolo na hora da perda, encontros entre amigos, ajuda mútua, memória dos que se foram e perguntas grandes para conversar. Inclui aprender a conduzir um rito e a cuidar dos outros.",
+   serve:"O que a religião costuma dar, para quem vive sem ela, e sem ser contra ninguém. Já estão abertos três canteiros: a Sombra, para a perda, o medo da morte, a doença e para consolar alguém; as Passagens, com ritos de Despedida e de Boas-vindas prontos para usar ou montar; e a Mesa do dia 20, o encontro mensal dos amigos, como no Jardim de Epicuro.",
    quem:"Famílias e grupos de amigos, crentes ou não, e também quem atravessa sozinho uma perda.",
-   como:"Ainda está sendo pensado. É o próximo app da fila.",
-   comeco:"", simbolo:'<path d="M12 21v-9M12 12c0-4 3-7 7-7 0 4-3 7-7 7zM12 15c0-3-2.5-5.5-6-5.5 0 3.5 2.5 5.5 6 5.5zM5 21h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'},
+   como:"A Sombra fica sempre logo abaixo das abas, com a Ajuda à mão. Nos ritos, uma pessoa conduz e a tela é só dela, com as falas, as leituras e um silêncio livre em que cada um faz o que quiser. O Caderno guarda quem você lembra e os combinados, só no aparelho.",
+   comeco:"Se você perdeu alguém, comece por \u201cPerdi alguém\u201d. Senão, a Porta tem cinco primeiros passos, e o último é marcar a primeira Mesa."},
   {id:"observatorio", nome:"Observatório", rua:"Experimento", cor:"#3f5e6b", fundo:"#e9eef0", fechado:true, selo:"Um dia",
    lema:"Experimentos consigo mesmo, com instrumentos.",
    serve:"O irmão agnóstico do Mirante: em vez da tradição, a lente da ciência. Cada prática é um experimento de uma pessoa só, com uma pergunta, uma medida antes, alguns dias de prática e uma medida depois.",
@@ -385,10 +385,17 @@ const DESEJOS = [
     {app:"coxia", txt:"Use a faixa “Preciso descarregar”, logo abaixo das abas: Camarim (sacudir a agitação), Briga de palco (raiva) ou Lamento (tristeza)."}]},
   {id:"trabalho", t:"Trabalhar melhor", sug:[
     {app:"oficina", txt:"Comece pela Porta (P1 a P7). Depois, a Bancada acompanha o seu dia de trabalho."}]},
+  {id:"perda", t:"Atravessar uma perda", sug:[
+    {app:"jardim", txt:"Toque em “Perdi alguém”, logo abaixo das abas. Há sessões para as primeiras horas, para os primeiros dias e para quando a saudade volta."},
+    {app:"coxia", txt:"Se a dor está presa no corpo: o Lamento, na faixa “Preciso descarregar”."}]},
   {id:"dificil", t:"Passar por uma hora difícil", sug:[
+    {app:"jardim", txt:"Se o peso é a morte, a doença ou uma perda: a Sombra do Jardim, em “Está pesado”."},
     {app:"oficina", txt:"Se a dificuldade é no trabalho, o Plantão tem dez situações (antes de uma conversa difícil, depois de uma bronca, coisa demais, errei feio, esgotamento…) e uma tela de Ajuda."},
     {app:"coxia", txt:"Se precisa soltar o que ficou preso no corpo: Camarim, Briga de palco ou Lamento."},
     {app:"mirante", txt:"Se precisa de chão e perspectiva: as trilhas temáticas, no alto da aba Hoje do Mirante."}]},
+  {id:"juntar", t:"Juntar a família e os amigos", sug:[
+    {app:"jardim", txt:"Marque a Mesa do dia 20: o convite sai pronto, e há vinte perguntas para a conversa. Para um nascimento ou uma despedida, as Passagens."},
+    {app:"varanda", txt:"Se a ideia é brincar junto: a Varanda monta a noite de jogos."}]},
   {id:"jogar", t:"Jogar com gente", sug:[
     {app:"varanda", txt:"Na aba Noite, diga quem está na mesa e deixe o app montar a sequência."}]},
   {id:"desenhar", t:"Desenhar", sug:[
