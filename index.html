@@ -304,7 +304,7 @@ function fFechar(){ const d = document.getElementById("f-ficha"); if(d && d.open
      toca ao trocar de aba (.f-abas button, .tabs [role=tab]) ou com fSomTransicao().
      Ajustes: fSomAlternar() liga/desliga; fSomEstado() devolve "Ligado"/"Desligado";
      elementos .fsom-estado recebem o texto. A escolha vale para todos os apps
-     (localStorage "familia-som", mesmo endereço nelsonsntn.github.io).
+     (localStorage "familia-som", mesmo endereço clarejo.com.br).
    ===================================================================== */
 (function(){
 const N={D3:146.83,E3:164.81,A3:220,D4:293.66,E4:329.63,Fs4:369.99,A4:440,B4:493.88,D5:587.33,Fs5:739.99,A5:880,D6:1174.66,A6:1760};
@@ -519,7 +519,7 @@ document.addEventListener("click",e=>{
   e.preventDefault();fSomTransicao(id);setTimeout(()=>{location.href=l.href;},260);
 });
 
-const BASE = "https://nelsonsntn.github.io/";
+const BASE = "https://clarejo.com.br/";
 
 /* Cada app: cor (acento), fundo (o fundo do próprio app), rua (o naipe no canto da carta) e os textos da ficha. */
 const APPS = [
