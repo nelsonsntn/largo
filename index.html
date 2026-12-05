@@ -232,6 +232,13 @@ dialog.f-ficha .ff-foot>button{border:1px solid var(--line);background:var(--pap
 .tempos{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
 .tempos>li{border-top:1px solid var(--line);padding-top:10px}
 .tempos .rotulo{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 6px}
+.som-bloco{border:1px dashed var(--line);border-radius:14px;padding:10px 14px;margin:8px 0 6px}
+.som-bloco .rotulo{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 6px}
+.som-bloco .txt{margin:6px 0 0;font-size:15px}
+.som-vol{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 0;font-size:14px;color:var(--muted)}
+.som-vol input{flex:1;min-width:140px;accent-color:var(--ink)}
+.ouvir{margin:10px 0 0;font-size:14px;color:var(--muted)}
+.ouvir i{color:var(--ink)}
 .cuidado{border-left:3px solid var(--f-ouro);padding:6px 12px;margin:14px 0 2px;font-size:15px;background:color-mix(in srgb,var(--f-ouro) 9%,transparent);border-radius:0 10px 10px 0}
 .cuidado p{margin:0 0 6px;font-size:15px}
 .cuidado p:last-child{margin:0}
@@ -274,6 +281,7 @@ footer{margin:28px 2px 0;color:var(--muted);font-size:14px;text-align:center}
     <button type="button" class="link-discreto" id="bt-nsd" aria-expanded="false" onclick="abrirNaoSei()">Não sei dizer</button>
     <div class="painel" id="nsd" hidden></div>
     <div id="caminhos" aria-live="polite"></div>
+    <div id="som"></div>
     <button type="button" class="link-discreto soleira-bt" id="bt-sol" aria-expanded="false" onclick="abrirSoleira()">Tem algo pela frente que precisa fazer?</button>
     <div class="painel" id="soleira" hidden></div>
   </section>
@@ -773,28 +781,30 @@ function escolher(id){
 
 /* ---------- como está hoje? ----------
    Parte do estado da pessoa (os chips acima partem da vontade). Nada é gravado.
-   Etapa 1: os apps ainda não abrem direto na prática, então cada passo diz onde tocar ("onde"). */
-const P = (app, o, min, onde) => ({app, o, min, onde});
+   Cada passo abre o app direto na prática pelo endereço ?abrir=<id> (cada app sabe ler o seu);
+   sem "abrir", o app abre na tela de sempre, e "onde" diz o que tocar. */
+const urlAbrir = (a, abrir) => url(a) + (abrir ? "?abrir=" + encodeURIComponent(abrir) : "");
+const P = (app, o, min, abrir, onde) => ({app, o, min, abrir, onde});
 const ESTADOS = [
   {id:"agitado", t:"Agitado", caminhos:[
-    {nome:"Pôr para fora", passos:[P("coxia","Camarim",5,"Toque em “Preciso descarregar”, logo abaixo das abas, e escolha Camarim: sacudir a agitação.")]},
-    {nome:"Transformar em algo", passos:[P("coxia","Camarim",5,"Toque em “Preciso descarregar” e escolha Camarim."),
-      {ou:[P("claraboia","uma folha",20,"Na Bancada, a carta do dia."), P("galpao","uma peça",20,"Na Bancada, a peça do dia, na versão de 20 minutos.")]}]}]},
+    {nome:"Pôr para fora", passos:[P("coxia","Camarim",5,"camarim","Abre direto no Camarim: sacudir a agitação.")]},
+    {nome:"Transformar em algo", passos:[P("coxia","Camarim",5,"camarim","Abre direto no Camarim."),
+      {ou:[P("claraboia","uma folha",20,"carta","Abre a carta de hoje."), P("galpao","uma peça",20,"peca","Abre a peça de hoje; escolha a versão de 20 minutos.")]}]}]},
   {id:"cansado", t:"Cansado", nota:"Também vale não fazer nada hoje. Descansar já é uma resposta.", caminhos:[
-    {nome:"Descansar de verdade", passos:[P("mirante","uma prática curta",5,"Na aba Hoje, a prática do dia. Todas são curtas.")]},
-    {nome:"Algo leve e bom", passos:[{ou:[P("caramanchao","o problema do dia",10,"Na aba Hoje, o problema do dia."), P("varanda","um jogo",15,"Na aba Noite, diga quem está em casa e deixe o app escolher.")]}]}]},
+    {nome:"Descansar de verdade", passos:[P("mirante","uma prática curta",5,"pratica","Abre a prática de agora. Todas são curtas.")]},
+    {nome:"Algo leve e bom", passos:[{ou:[P("caramanchao","o problema do dia",10,"problema","Abre o problema do dia."), P("varanda","um jogo",15,null,"Abre na aba Noite: diga quem está em casa e deixe o app escolher.")]}]}]},
   {id:"pesado", t:"Pesado ou triste", ajuda:true, caminhos:[
-    {nome:"Ser acolhido", passos:[P("jardim","a Sombra",10,"Toque em “Está pesado”, logo abaixo das abas.")]},
-    {nome:"Soltar do corpo", passos:[P("coxia","Lamento",10,"Toque em “Preciso descarregar” e escolha Lamento.")]}]},
+    {nome:"Ser acolhido", passos:[P("jardim","a Sombra",10,"sombra","Abre direto na Sombra: “O que está pesando?”.")]},
+    {nome:"Soltar do corpo", passos:[P("coxia","Lamento",10,"lamento","Abre direto no Lamento.")]}]},
   {id:"disperso", t:"Disperso", caminhos:[
-    {nome:"Juntar a atenção", passos:[P("mirante","uma prática de atenção",5,"Na aba Hoje, a prática do dia. Se o Caminho já abriu, o ramo Atenção.")]},
-    {nome:"Uma tarefa com começo e fim", passos:[{ou:[P("oficina","a prática do dia",15,"Na Bancada, a prática e a tarefa do dia."), P("claustro","uma lição",25,"No Pátio, a cela sugerida: estudo com o celular quieto.")]}]}]},
+    {nome:"Juntar a atenção", passos:[P("mirante","uma prática de atenção",5,"atencao","Abre Contar respirações (ou o ramo Atenção, se o Caminho já abriu).")]},
+    {nome:"Uma tarefa com começo e fim", passos:[{ou:[P("oficina","a prática do dia",15,null,"Abre na Bancada: a prática e a tarefa do dia."), P("claustro","uma lição",25,"cela","Abre a cela de hoje: estudo com o celular quieto.")]}]}]},
   {id:"vontade", t:"Com vontade de fazer algo", caminhos:[
-    {nome:"Criar", passos:[{ou:[P("claraboia","a carta do dia",30,"Na Bancada, a carta do dia."), P("galpao","a peça do dia",40,"Na Bancada, a peça do dia: 20, 40 ou 60 minutos.")]}]},
-    {nome:"Cuidar", passos:[P("jardim","um gesto de cuidado",15,"Marque a Mesa do dia 20 e mande o convite. Se alguém perdeu alguém, a Sombra tem “Como consolar alguém”.")]}]},
+    {nome:"Criar", passos:[{ou:[P("claraboia","a carta do dia",30,"carta","Abre a carta de hoje."), P("galpao","a peça do dia",40,"peca","Abre a peça de hoje: 20, 40 ou 60 minutos.")]}]},
+    {nome:"Cuidar", passos:[P("jardim","um gesto de cuidado",15,"mesa","Abre na Mesa: marque o dia 20 e mande o convite. Se alguém perdeu alguém, a Sombra tem “Como consolar alguém”.")]}]},
   {id:"bem", t:"Bem, com energia", caminhos:[
-    {nome:"Corpo inteiro", passos:[P("clareira","a Tiragem do dia",30,"A Tiragem do dia já está pronta. Ajuste ao tempo que você tem.")]},
-    {nome:"Estar com gente", passos:[{ou:[P("varanda","uma noite de jogos",60,"Na aba Noite, diga quem está na mesa."), P("jardim","a Mesa",60,"Marque a Mesa do dia 20: o convite sai pronto.")]}]}]}
+    {nome:"Corpo inteiro", passos:[P("clareira","a Tiragem do dia",30,null,"A Tiragem do dia já está pronta. Ajuste ao tempo que você tem.")]},
+    {nome:"Estar com gente", passos:[{ou:[P("varanda","uma noite de jogos",60,null,"Abre na aba Noite: diga quem está na mesa."), P("jardim","a Mesa",60,"mesa","Abre na Mesa: o convite sai pronto.")]}]}]}
 ];
 const ESTADO = Object.fromEntries(ESTADOS.map(e=>[e.id,e]));
 const $ = id => document.getElementById(id);
@@ -816,7 +826,7 @@ function htmlPasso(p, num, principal){
   const mins = alts.map(x=>x.min);
   const onde = alts.map(x=> (alts.length>1?`<b>${fEsc(POR_ID[x.app].nome)}:</b> `:"") + fEsc(x.onde)).join("<br>");
   const acoes = alts.map((x,i)=>{ const a = POR_ID[x.app];
-    return `<a class="bt${principal&&!i?" cheio":""}" style="--c:${a.cor}" href="${url(a)}">Abrir ${fEsc(a.nome)} →</a>`; }).join("");
+    return `<a class="bt${principal&&!i?" cheio":""}" style="--c:${a.cor}" href="${urlAbrir(a, x.abrir)}">Abrir ${fEsc(a.nome)} →</a>`; }).join("");
   return `<li class="passo"><img src="${img(POR_ID[alts[0].app])}" alt="">
     <div>${num?`<span class="num">${num}</span>`:""}<span class="tit">${tit} <small>· ${faixa(Math.min(...mins),Math.max(...mins))}</small></span></div>
     <p class="onde">${onde}</p><div class="acoes">${acoes}</div></li>`;
@@ -844,10 +854,12 @@ function desenharCaminhos(){
   if(soleiraAtiva()){ el.innerHTML = e.ajuda ? AJUDA_HTML : ""; return; }
   el.innerHTML = (e.ajuda ? AJUDA_HTML : "")
     + `<div class="caminhos">${e.caminhos.map(cartaoCaminho).join("")}</div>`
-    + `<p class="nota-cam">${e.nota ? fEsc(e.nota)+" " : ""}Se só der para o primeiro passo, já valeu. Nada aqui fica gravado.</p>`;
+    + `<p class="nota-cam">${e.nota ? fEsc(e.nota)+" " : ""}Se só der para o primeiro passo, já valeu. Na primeira vez em cada app, ele começa pelas boas-vindas. Nada aqui fica gravado.</p>`;
 }
 function escolherEstado(id, veioDoNaoSei){
+  const antes = estado;
   estado = (estado===id && !veioDoNaoSei) ? null : id;
+  if(estado !== antes){ pararSom(); desenharSom(); }
   if(veioDoNaoSei) alternar("nsd", "bt-nsd", false);
   desenharEstados(); desenharCaminhos();
   if(!$("soleira").hidden) desenharSoleira();
@@ -885,30 +897,30 @@ function desenharNaoSei(){
         ? `<p>Então escolha acima a resposta que parece mais perto. Dá para trocar quando quiser.</p>`
         : `<div class="opcs"><button type="button" class="bt tinta" onclick="escolherEstado('${e.id}',true)">Ver os caminhos</button><button type="button" class="bt" onclick="ns={...ns,naoE:true};desenharNaoSei()">Não é isso</button></div>`);
   }
-  h += `<p class="miudo">Nem assim fica claro? Mexa o corpo 2 a 3 minutos e responda de novo: depois de mexer, fica mais fácil saber. Na Clareira: ⚙ → Baralho completo → naipe Despertar.</p>
-    <div class="opcs" style="margin-top:8px"><a class="bt" href="${url(POR_ID.clareira)}">Abrir a Clareira →</a>${ns.energia?`<button type="button" class="bt" onclick="ns={};desenharNaoSei()">Perguntar de novo</button>`:""}</div>`;
+  h += `<p class="miudo">Nem assim fica claro? Mexa o corpo 2 a 3 minutos e responda de novo: depois de mexer, fica mais fácil saber. A Clareira abre no Despertar.</p>
+    <div class="opcs" style="margin-top:8px"><a class="bt" href="${urlAbrir(POR_ID.clareira, "despertar")}">Abrir a Clareira →</a>${ns.energia?`<button type="button" class="bt" onclick="ns={};desenharNaoSei()">Perguntar de novo</button>`:""}</div>`;
   $("nsd").innerHTML = h;
 }
 
 /* Soleira: preciso fazer, mas não estou no meu melhor. Três tempos montados com peças (estado × compromisso). */
 const COMPROMISSOS = [
   {id:"trabalhar", t:"Trabalhar", txt:"Escolha uma coisa só que você aceita fazer bem hoje. Fazer o mínimo bem vale mais que fingir o máximo.",
-   ponte:P("oficina","uma coisa bem-feita",5,"Em Ferramentas → Organizar o dia → Três coisas. Hoje, escreva uma só.")},
+   ponte:P("oficina","uma coisa bem-feita",5,"tres-coisas","Abre a ficha Três coisas. Hoje, escreva uma só.")},
   {id:"estudar", t:"Estudar", txt:"Uma lição curta, só para pegar o fio.",
-   ponte:P("claustro","uma lição curta",10,"No Pátio, a cela sugerida. Hoje, ela pode ser curta.")},
+   ponte:P("claustro","uma lição curta",10,"cela","Abre a cela de hoje. Hoje, ela pode ser curta.")},
   {id:"cuidar", t:"Cuidar de alguém", txt:"Pense num gesto pequeno e concreto que você pode fazer por essa pessoa hoje.",
-   ponte:P("jardim","um gesto",5,"Se a pessoa atravessa uma perda ou uma doença, a Sombra tem “Como consolar alguém”.")},
+   ponte:P("jardim","um gesto",5,"consolar","Abre “Como consolar alguém”, da Sombra: o que dizer, o que evitar e uma oferta concreta.")},
   {id:"conversa", t:"Uma conversa ou um compromisso difícil", txt:"Cinco minutos para se preparar: o que depende de você, e o que não depende.",
-   ponte:P("oficina","Plantão",5,"Toque em Plantão e escolha “Antes de conversa difícil”.")}
+   ponte:P("oficina","Plantão",5,"PL1","Abre direto no Plantão: “Antes de conversa difícil”.")}
 ];
 const ACERTO = {
-  cansado: P("clareira","Despertar",5,"⚙ → Baralho completo → naipe Despertar. “Rodar as articulações” já basta."),
-  agitado: P("coxia","Camarim",5,"Toque em “Preciso descarregar” e escolha Camarim."),
-  pesado: P("mirante","uma prática de manhã",5,"Na aba Hoje, a prática da manhã."),
-  disperso: P("mirante","uma prática de atenção",5,"Na aba Hoje, a prática do dia.")
+  cansado: P("clareira","Despertar",5,"despertar","Abre o Baralho só com o Despertar. “Rodar as articulações” já basta."),
+  agitado: P("coxia","Camarim",5,"camarim","Abre direto no Camarim."),
+  pesado: P("mirante","uma prática de manhã",5,"pratica","Abre a prática de agora."),
+  disperso: P("mirante","uma prática de atenção",5,"atencao","Abre Contar respirações.")
 };
-const NOITE = {ou:[P("coxia","soltar o dia no corpo",10,"No Palco, o Ensaio de hoje, ou o Camarim."),
-                   P("mirante","fechar com uma linha",2,"Na aba Hoje, a prática da noite.")]};
+const NOITE = {ou:[P("coxia","soltar o dia no corpo",10,null,"No Palco, o Ensaio de hoje, ou o Camarim."),
+                   P("mirante","fechar com uma linha",2,"noite","Abre Uma linha.")]};
 let compromisso = null;
 function abrirSoleira(){
   const abrir = $("soleira").hidden;
@@ -937,13 +949,134 @@ function desenharSoleira(){
       </ol>`;
   }
   if(c) h += `<div class="cuidado"><p>A ideia não é consertar o humor. É atravessar a porta. Acordar indisposto não é fracasso.</p>
-      <p>Se é doença de verdade, ou um esgotamento que se repete, o melhor pode ser ficar em casa ou procurar ajuda. Na Oficina, o Plantão tem “Esgotamento”.</p></div>`;
+      <p>Se é doença de verdade, ou um esgotamento que se repete, o melhor pode ser ficar em casa ou procurar ajuda. Na Oficina, o Plantão tem <a href="${urlAbrir(POR_ID.oficina, "PL10")}">“Esgotamento”</a>.</p></div>`;
   $("soleira").innerHTML = h;
+}
+
+/* ---------- som para agora: opcional, desligado até a pessoa escolher ----------
+   Gerado aqui mesmo (Web Audio): sem internet e sem gravações. Segue o princípio do iso da
+   musicoterapia: começa parecido com o estado da pessoa e conduz devagar. Os textos dizem
+   "pode ajudar a…", nunca prometem efeito. */
+const SONS = {
+  agitado:[{id:"desacelera", t:"Pulso que desacelera", txt:"Começa no passo da agitação e desacelera aos poucos, em 5 minutos. Pode ajudar a baixar o ritmo junto com ele."}],
+  cansado:[{id:"nota", t:"Nota contínua", txt:"Uma nota suave que respira devagar. Pode ajudar a descansar sem precisar fazer nada."}],
+  pesado:[{id:"acompanhar", t:"Acompanhar a tristeza", txt:"Um som grave e lento, que fica onde você está, sem pressa de sair."},
+          {id:"sair", t:"Sair dela devagar", txt:"Começa grave e escuro e, em 5 minutos, clareia aos poucos."}],
+  disperso:[{id:"sino", t:"Sino a cada minuto", txt:"Um sino por minuto. Pode ajudar a voltar ao que você estava fazendo."},
+            {id:"rosa", t:"Ruído rosa", txt:"Um chiado macio, como chuva. Pode ajudar a cobrir o barulho em volta."},
+            {id:"marrom", t:"Ruído marrom", txt:"Um chiado mais grave, como mar ao longe."}],
+  vontade:[{id:"marrom", t:"Ruído marrom", txt:"Um fundo grave e constante, como mar ao longe, para mergulhar no que está fazendo."},
+           {id:"vivo", t:"Pulso vivo", txt:"Um ritmo animado, para começar com o corpo acordado."}],
+  bem:[{id:"vivo", t:"Pulso vivo", txt:"Um ritmo animado, para acompanhar a energia que já está aí."}]
+};
+/* Para ouvir onde a pessoa costuma ouvir: só o nome, o Largo não toca gravações. */
+const OUVIR = {
+  agitado:["comece com um samba de roda ou um baião e termine com a <i>Gymnopédie nº 1</i>, de Erik Satie", "Bach, a Sarabanda de uma das <i>Suítes para violoncelo</i>"],
+  cansado:["Debussy, <i>Clair de lune</i>", "canto gregoriano", "as valsas para violão de Dilermando Reis"],
+  pesado:["Samuel Barber, <i>Adagio para cordas</i>", "Bach, <i>Suítes para violoncelo</i>", "Pixinguinha, <i>Carinhoso</i>"],
+  disperso:["choro instrumental, como o de Jacob do Bandolim", "Bach, <i>Variações Goldberg</i>", "Arvo Pärt, <i>Für Alina</i>"],
+  vontade:["Vivaldi, <i>As quatro estações</i>", "Bach, <i>Concertos de Brandemburgo</i>", "Miles Davis, <i>Kind of Blue</i>"],
+  bem:["forró pé de serra, como o de Luiz Gonzaga", "Beethoven, o último movimento da <i>Sinfonia nº 7</i>", "afrobeat, como o de Fela Kuti"]
+};
+let somCtx = null, somMestre = null, somAtual = null, somId = null, somVol = 0.4, somDesde = 0, somRelogio = null;
+const ganhoDoVolume = v => v * v * 0.6;   // curva suave: o meio do controle já é baixo
+function somAudio(){
+  if(!somCtx){
+    const C = window.AudioContext || window.webkitAudioContext; if(!C) return null;
+    somCtx = new C(); somMestre = somCtx.createGain(); somMestre.gain.value = ganhoDoVolume(somVol); somMestre.connect(somCtx.destination);
+  }
+  if(somCtx.state === "suspended") somCtx.resume();
+  return somCtx;
+}
+/* Cada gerador liga numa saída própria; parar = baixar essa saída e desligá-la. */
+function saidaSom(){ const g = somCtx.createGain(); g.gain.setValueAtTime(0.0001, somCtx.currentTime); g.gain.linearRampToValueAtTime(1, somCtx.currentTime + 1.5); g.connect(somMestre); return g; }
+function batida(saida, t, vivo, n){
+  const o = somCtx.createOscillator(), g = somCtx.createGain(), f = vivo ? (n % 2 ? 330 : 220) : 98;
+  o.frequency.setValueAtTime(f * 1.6, t); o.frequency.exponentialRampToValueAtTime(f, t + 0.05);
+  g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vivo && n % 4 === 0 ? 0.8 : 0.55, t + 0.004);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + (vivo ? 0.18 : 0.4));
+  o.connect(g); g.connect(saida); o.start(t); o.stop(t + 0.5);
+}
+function gerarPulso(bpmIni, bpmFim, rampa, vivo){
+  const saida = saidaSom(), t0 = somCtx.currentTime + 0.1; let prox = t0, n = 0;
+  const agenda = () => { while(prox < somCtx.currentTime + 1.2){ const bpm = bpmIni + (bpmFim - bpmIni) * Math.min((prox - t0) / rampa, 1); batida(saida, prox, vivo, n++); prox += 60 / bpm; } };
+  agenda(); const id = setInterval(agenda, 200);
+  return {saida, parar(){ clearInterval(id); }};
+}
+function gerarAcorde(freqs, corte, respiro){
+  const saida = saidaSom(), t = somCtx.currentTime, filtro = somCtx.createBiquadFilter(), corpo = somCtx.createGain();
+  filtro.type = "lowpass"; filtro.frequency.value = corte; corpo.gain.value = 0.22; corpo.connect(filtro); filtro.connect(saida);
+  const lfo = somCtx.createOscillator(), prof = somCtx.createGain(); lfo.frequency.value = respiro; prof.gain.value = 0.08; lfo.connect(prof); prof.connect(corpo.gain); lfo.start(t);
+  const oscs = freqs.map(([f, g, tipo]) => { const o = somCtx.createOscillator(), og = somCtx.createGain(); o.type = tipo || "sine"; o.frequency.value = f; og.gain.value = g; o.connect(og); og.connect(corpo); o.start(t); return {o, og}; });
+  return {saida, oscs, filtro, parar(){ oscs.forEach(x => x.o.stop(somCtx.currentTime + 2)); lfo.stop(somCtx.currentTime + 2); }};
+}
+function gerarSair(){   // ré menor que vira ré maior em 5 minutos, e o filtro abre
+  const a = gerarAcorde([[73.42, .9, "triangle"], [110, .5], [174.61, .35], [220, 0.0001]], 500, 0.07), t = somCtx.currentTime;
+  a.oscs[2].o.frequency.setValueAtTime(174.61, t + 60); a.oscs[2].o.frequency.linearRampToValueAtTime(185.0, t + 300);
+  a.oscs[3].og.gain.setValueAtTime(0.0001, t + 60); a.oscs[3].og.gain.linearRampToValueAtTime(0.25, t + 300);
+  a.filtro.frequency.setValueAtTime(500, t); a.filtro.frequency.linearRampToValueAtTime(1800, t + 300);
+  return a;
+}
+function gerarSino(){
+  const saida = saidaSom();
+  const toca = () => { const t = somCtx.currentTime + 0.05; [[1, .5, 5], [2.32, .18, 2.4], [4.25, .07, 1.1]].forEach(([r, g, d]) => {
+    const o = somCtx.createOscillator(), og = somCtx.createGain(); o.frequency.value = 587.33 * r;
+    og.gain.setValueAtTime(0.0001, t); og.gain.linearRampToValueAtTime(g, t + 0.01); og.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    o.connect(og); og.connect(saida); o.start(t); o.stop(t + d + 0.1); }); };
+  toca(); const id = setInterval(toca, 60000);
+  return {saida, parar(){ clearInterval(id); }};
+}
+function gerarRuido(cor){
+  const saida = saidaSom(), n = somCtx.sampleRate * 8, buf = somCtx.createBuffer(1, n, somCtx.sampleRate), d = buf.getChannelData(0);
+  let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0, ult = 0;
+  for(let i = 0; i < n; i++){ const w = Math.random() * 2 - 1;
+    if(cor === "rosa"){ b0 = .99886*b0 + w*.0555179; b1 = .99332*b1 + w*.0750759; b2 = .969*b2 + w*.153852; b3 = .8665*b3 + w*.3104856; b4 = .55*b4 + w*.5329522; b5 = -.7616*b5 - w*.016898;
+      d[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w*.5362) * 0.11; b6 = w * .115926; }
+    else { ult = (ult + .02 * w) / 1.02; d[i] = ult * 3.5; } }
+  const fonte = somCtx.createBufferSource(), g = somCtx.createGain(); fonte.buffer = buf; fonte.loop = true; g.gain.value = 0.5;
+  fonte.connect(g); g.connect(saida); fonte.start();
+  return {saida, parar(){ fonte.stop(somCtx.currentTime + 2); }};
+}
+const GERADORES = {
+  desacelera:() => gerarPulso(100, 60, 300, false), vivo:() => gerarPulso(112, 112, 1, true),
+  nota:() => gerarAcorde([[220, .6], [330.5, .3], [440.6, .12]], 900, 0.1),
+  acompanhar:() => gerarAcorde([[73.42, .9, "triangle"], [110, .5], [174.61, .35]], 500, 0.07),
+  sair:gerarSair, sino:gerarSino, rosa:() => gerarRuido("rosa"), marrom:() => gerarRuido("marrom")
+};
+function pararSom(){
+  if(somAtual){ const {saida} = somAtual, t = somCtx.currentTime; somAtual.parar();
+    saida.gain.cancelScheduledValues(t); saida.gain.setValueAtTime(saida.gain.value, t); saida.gain.linearRampToValueAtTime(0.0001, t + 0.8);
+    setTimeout(() => saida.disconnect(), 1500); }
+  somAtual = null; somId = null; clearInterval(somRelogio);
+}
+function tocarSom(id){
+  if(id === somId || !id || !Object.hasOwn(GERADORES, id)){ pararSom(); desenharSom(); return; }
+  pararSom(); if(!somAudio()) return;
+  somAtual = GERADORES[id](); somId = id; somDesde = Date.now();
+  somRelogio = setInterval(() => { const el = $("som-tempo"); if(el) el.textContent = tempoTocando(); }, 1000);
+  desenharSom();
+}
+function tempoTocando(){ const s = Math.floor((Date.now() - somDesde) / 1000); return `tocando há ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; }
+function mudarVolume(v){ somVol = +v; if(somMestre) somMestre.gain.setTargetAtTime(ganhoDoVolume(somVol), somCtx.currentTime, 0.1); }
+function desenharSom(){
+  const el = $("som"); if(!estado){ el.innerHTML = ""; return; }
+  const opcs = SONS[estado] || [], sel = opcs.find(o => o.id === somId);
+  el.innerHTML = `<div class="som-bloco"><p class="rotulo">Som para agora · se quiser</p>
+    <div class="opcs"><button type="button" class="opc" aria-pressed="${!somId}" onclick="tocarSom(null)">Silêncio</button>${opcs.map(o =>
+      `<button type="button" class="opc" aria-pressed="${somId === o.id}" onclick="tocarSom('${o.id}')">${fEsc(o.t)}</button>`).join("")}</div>
+    ${sel ? `<p class="txt">${fEsc(sel.txt)}</p>
+      <label class="som-vol">Volume <input type="range" min="0" max="1" step="0.05" value="${somVol}" oninput="mudarVolume(this.value)" aria-label="Volume do som"> <span id="som-tempo">${tempoTocando()}</span></label>` : ""}
+    ${OUVIR[estado] ? `<p class="ouvir">Para ouvir onde você costuma ouvir: ${OUVIR[estado].join(" · ")}.</p>` : ""}</div>`;
 }
 
 /* ---------- novidades: lidas direto do index.html de cada app ---------- */
 /* As do próprio Largo ficam aqui e aparecem junto com as dos apps. */
 const NOTICIAS = [
+  {id:"2026-12-05-som", titulo:"Direto na prática, e um som para agora", itens:[
+    "Os caminhos do “Como está hoje?” agora abrem cada app direto na prática certa.",
+    "Novo: “Som para agora”, logo abaixo dos caminhos. Um som simples para cada estado, feito na hora, sem internet. Começa sempre no silêncio.",
+    "E, para cada estado, duas ou três sugestões de música, para ouvir onde você costuma ouvir."
+  ]},
   {id:"2026-12-05-como-esta", titulo:"Como está hoje?", itens:[
     "Nova pergunta no alto do Largo: diga como você está (agitado, cansado, pesado, disperso, com vontade de fazer algo ou bem) e veja dois caminhos, com o tempo de cada um.",
     "Não sabe dizer? Duas perguntas sobre o corpo ajudam a achar a resposta.",
