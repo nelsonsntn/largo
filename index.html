@@ -186,6 +186,56 @@ main{max-width:860px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 18
 .ff-foot a.bt.cheio{margin:0}
 dialog.f-ficha .ff-foot>button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 16px;font-weight:600;cursor:pointer}
 
+/* como está hoje? */
+.hoje{margin:0 0 6px}
+.hoje .pergunta{margin-top:10px}
+.estados{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 6px}
+@media (max-width:560px){.estados{grid-template-columns:1fr 1fr}}
+.estado{border:1px solid var(--line);background:var(--paper);border-radius:14px;padding:11px 12px;cursor:pointer;text-align:left;
+  font-family:var(--f-serif);font-weight:600;font-size:17px;line-height:1.2;color:var(--ink);-webkit-text-fill-color:currentColor;transition:border-color .15s,transform .15s}
+.estado:hover{border-color:var(--ink);transform:translateY(-1px)}
+.estado[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.estado:focus-visible,.link-discreto:focus-visible,.opc:focus-visible{outline:3px solid var(--f-ouro);outline-offset:2px}
+.link-discreto{display:inline-block;border:0;background:none;padding:6px 2px;margin:0 0 4px;cursor:pointer;color:var(--muted);font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
+.link-discreto:hover{color:var(--ink)}
+.soleira-bt{display:block;margin-top:6px}
+.painel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:4px 0 12px}
+.painel h3{font-family:var(--f-serif);font-weight:600;font-size:19px;margin:0 0 4px}
+.painel p{margin:0 0 10px;font-size:16px}
+.painel .q{margin:12px 0 6px;font-weight:600}
+.painel .q:first-child{margin-top:0}
+.opcs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}
+.opc{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:600;font-size:15px;color:var(--ink);-webkit-text-fill-color:currentColor}
+.opc[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.talvez{border-left:3px solid var(--ink);padding:8px 12px;margin:12px 0 8px;background:var(--bg);border-radius:0 10px 10px 0}
+.bt.tinta{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.talvez b{font-family:var(--f-serif);font-size:19px}
+.miudo{color:var(--muted);font-size:14px;margin:8px 0 0}
+.caminhos{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:10px;margin:8px 0 6px}
+.caminho{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px 14px 20px;box-shadow:var(--f-sombra);overflow:hidden}
+.caminho::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c)}
+.caminho header{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.caminho h3{font-family:var(--f-serif);font-weight:600;font-size:20px;margin:0;line-height:1.2}
+.tempo{font-size:13px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 9px;white-space:nowrap}
+.passos{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:12px}
+.passo{display:grid;grid-template-columns:36px 1fr;gap:2px 10px;align-items:start}
+.passo img{width:36px;height:36px;border-radius:9px;display:block}
+.passo .tit{font-weight:600;line-height:1.3}
+.passo .tit small{font-weight:400;color:var(--muted);font-size:14px}
+.passo .onde{grid-column:2;margin:2px 0 0;font-size:15px;color:var(--muted)}
+.passo .acoes{grid-column:2;display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.passo .bt{padding:6px 14px;font-size:14px}
+.passo .num{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.nota-cam{color:var(--muted);font-size:15px;margin:6px 2px 4px}
+.ajuda{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border:1px solid color-mix(in srgb,#7d6a4f 50%,transparent);background:color-mix(in srgb,#7d6a4f 12%,var(--paper));border-radius:12px;padding:10px 14px;margin:8px 0 4px;font-size:15px}
+.ajuda b{display:block}
+.tempos{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.tempos>li{border-top:1px solid var(--line);padding-top:10px}
+.tempos .rotulo{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 6px}
+.cuidado{border-left:3px solid var(--f-ouro);padding:6px 12px;margin:14px 0 2px;font-size:15px;background:color-mix(in srgb,var(--f-ouro) 9%,transparent);border-radius:0 10px 10px 0}
+.cuidado p{margin:0 0 6px;font-size:15px}
+.cuidado p:last-child{margin:0}
+
 /* novidades */
 .novas{display:grid;gap:10px}
 .nova{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px 10px 20px;overflow:hidden}
@@ -217,6 +267,16 @@ footer{margin:28px 2px 0;color:var(--muted);font-size:14px;text-align:center}
     <h1>Largo</h1>
     <p>Daqui saem as ruas para todos os apps: movimento, contemplação, teatro, trabalho, jogos e ofícios. Escolha uma rua, ou diga o que você quer agora.</p>
   </header>
+
+  <section class="hoje" aria-labelledby="ph">
+    <h2 class="pergunta" id="ph">Como está hoje?</h2>
+    <div class="estados" role="group" aria-labelledby="ph" id="estados"></div>
+    <button type="button" class="link-discreto" id="bt-nsd" aria-expanded="false" onclick="abrirNaoSei()">Não sei dizer</button>
+    <div class="painel" id="nsd" hidden></div>
+    <div id="caminhos" aria-live="polite"></div>
+    <button type="button" class="link-discreto soleira-bt" id="bt-sol" aria-expanded="false" onclick="abrirSoleira()">Tem algo pela frente que precisa fazer?</button>
+    <div class="painel" id="soleira" hidden></div>
+  </section>
 
   <h2 class="pergunta" id="pq">O que você quer agora?</h2>
   <div class="chips" role="group" aria-labelledby="pq" id="chips"></div>
@@ -518,7 +578,7 @@ fSomIniciar("largo");
 /* ao abrir um app pelo Largo: toca a nota do app de destino e só então segue */
 document.addEventListener("click",e=>{
   const l=e.target.closest&&e.target.closest("a.bt[href]");
-  if(!l||e.ctrlKey||e.metaKey||e.shiftKey||!fSomLigado())return;
+  if(!l||!/^https?:/.test(l.href)||e.ctrlKey||e.metaKey||e.shiftKey||!fSomLigado())return;
   const id=new URL(l.href,location.href).pathname.split("/").filter(Boolean).pop();
   e.preventDefault();fSomTransicao(id);setTimeout(()=>{location.href=l.href;},260);
 });
@@ -711,7 +771,187 @@ function escolher(id){
   r.className = "reco on";
 }
 
+/* ---------- como está hoje? ----------
+   Parte do estado da pessoa (os chips acima partem da vontade). Nada é gravado.
+   Etapa 1: os apps ainda não abrem direto na prática, então cada passo diz onde tocar ("onde"). */
+const P = (app, o, min, onde) => ({app, o, min, onde});
+const ESTADOS = [
+  {id:"agitado", t:"Agitado", caminhos:[
+    {nome:"Pôr para fora", passos:[P("coxia","Camarim",5,"Toque em “Preciso descarregar”, logo abaixo das abas, e escolha Camarim: sacudir a agitação.")]},
+    {nome:"Transformar em algo", passos:[P("coxia","Camarim",5,"Toque em “Preciso descarregar” e escolha Camarim."),
+      {ou:[P("claraboia","uma folha",20,"Na Bancada, a carta do dia."), P("galpao","uma peça",20,"Na Bancada, a peça do dia, na versão de 20 minutos.")]}]}]},
+  {id:"cansado", t:"Cansado", nota:"Também vale não fazer nada hoje. Descansar já é uma resposta.", caminhos:[
+    {nome:"Descansar de verdade", passos:[P("mirante","uma prática curta",5,"Na aba Hoje, a prática do dia. Todas são curtas.")]},
+    {nome:"Algo leve e bom", passos:[{ou:[P("caramanchao","o problema do dia",10,"Na aba Hoje, o problema do dia."), P("varanda","um jogo",15,"Na aba Noite, diga quem está em casa e deixe o app escolher.")]}]}]},
+  {id:"pesado", t:"Pesado ou triste", ajuda:true, caminhos:[
+    {nome:"Ser acolhido", passos:[P("jardim","a Sombra",10,"Toque em “Está pesado”, logo abaixo das abas.")]},
+    {nome:"Soltar do corpo", passos:[P("coxia","Lamento",10,"Toque em “Preciso descarregar” e escolha Lamento.")]}]},
+  {id:"disperso", t:"Disperso", caminhos:[
+    {nome:"Juntar a atenção", passos:[P("mirante","uma prática de atenção",5,"Na aba Hoje, a prática do dia. Se o Caminho já abriu, o ramo Atenção.")]},
+    {nome:"Uma tarefa com começo e fim", passos:[{ou:[P("oficina","a prática do dia",15,"Na Bancada, a prática e a tarefa do dia."), P("claustro","uma lição",25,"No Pátio, a cela sugerida: estudo com o celular quieto.")]}]}]},
+  {id:"vontade", t:"Com vontade de fazer algo", caminhos:[
+    {nome:"Criar", passos:[{ou:[P("claraboia","a carta do dia",30,"Na Bancada, a carta do dia."), P("galpao","a peça do dia",40,"Na Bancada, a peça do dia: 20, 40 ou 60 minutos.")]}]},
+    {nome:"Cuidar", passos:[P("jardim","um gesto de cuidado",15,"Marque a Mesa do dia 20 e mande o convite. Se alguém perdeu alguém, a Sombra tem “Como consolar alguém”.")]}]},
+  {id:"bem", t:"Bem, com energia", caminhos:[
+    {nome:"Corpo inteiro", passos:[P("clareira","a Tiragem do dia",30,"A Tiragem do dia já está pronta. Ajuste ao tempo que você tem.")]},
+    {nome:"Estar com gente", passos:[{ou:[P("varanda","uma noite de jogos",60,"Na aba Noite, diga quem está na mesa."), P("jardim","a Mesa",60,"Marque a Mesa do dia 20: o convite sai pronto.")]}]}]}
+];
+const ESTADO = Object.fromEntries(ESTADOS.map(e=>[e.id,e]));
+const $ = id => document.getElementById(id);
+const AJUDA_HTML = `<aside class="ajuda"><span><b>Se está pesado demais, não fique só.</b>CVV: ligue 188. É de graça, a qualquer hora, com sigilo.</span><a class="bt" href="tel:188">Ligar 188</a></aside>`;
+let estado = null;
+
+const fmtMin = n => n<60 ? n+" min" : (n%60 ? Math.floor(n/60)+" h "+(n%60)+" min" : (n/60)+" h");
+const faixa = (lo,hi) => lo===hi ? fmtMin(lo) : (hi<60 ? `${lo} a ${hi} min` : `${fmtMin(lo)} a ${fmtMin(hi)}`);
+function tempoCaminho(c){
+  const alts = p => p.ou || [p];
+  const lo = c.passos.reduce((s,p)=>s+Math.min(...alts(p).map(x=>x.min)),0);
+  const hi = c.passos.reduce((s,p)=>s+Math.max(...alts(p).map(x=>x.min)),0);
+  return "cerca de " + faixa(lo,hi);
+}
+/* Um passo (ou duas alternativas). principal: o primeiro botão sai cheio. */
+function htmlPasso(p, num, principal){
+  const alts = p.ou || [p];
+  const tit = alts.map(x=>`${fEsc(POR_ID[x.app].nome)}, ${fEsc(x.o)}`).join(" <small>ou</small> ");
+  const mins = alts.map(x=>x.min);
+  const onde = alts.map(x=> (alts.length>1?`<b>${fEsc(POR_ID[x.app].nome)}:</b> `:"") + fEsc(x.onde)).join("<br>");
+  const acoes = alts.map((x,i)=>{ const a = POR_ID[x.app];
+    return `<a class="bt${principal&&!i?" cheio":""}" style="--c:${a.cor}" href="${url(a)}">Abrir ${fEsc(a.nome)} →</a>`; }).join("");
+  return `<li class="passo"><img src="${img(POR_ID[alts[0].app])}" alt="">
+    <div>${num?`<span class="num">${num}</span>`:""}<span class="tit">${tit} <small>· ${faixa(Math.min(...mins),Math.max(...mins))}</small></span></div>
+    <p class="onde">${onde}</p><div class="acoes">${acoes}</div></li>`;
+}
+function cartaoCaminho(c){
+  const p0 = c.passos[0], a0 = POR_ID[(p0.ou||[p0])[0].app];
+  const dois = c.passos.length > 1;
+  return `<article class="caminho" style="--c:${corTexto(a0)}">
+    <header><h3>${fEsc(c.nome)}</h3><span class="tempo">${tempoCaminho(c)}</span></header>
+    <ol class="passos">${c.passos.map((p,i)=>htmlPasso(p, dois?(i?"Depois":"Primeiro"):"", !i)).join("")}</ol>
+    ${dois?`<p class="miudo">Feito o primeiro, volte ao Largo para o segundo.</p>`:""}
+  </article>`;
+}
+
+function desenharEstados(){
+  $("estados").innerHTML = ESTADOS.map(e =>
+    `<button type="button" class="estado" aria-pressed="${estado===e.id}" onclick="escolherEstado('${e.id}')">${fEsc(e.t)}</button>`).join("");
+}
+function soleiraAtiva(){ return !$("soleira").hidden && compromisso; }
+function desenharCaminhos(){
+  const el = $("caminhos");
+  if(!estado){ el.innerHTML = ""; return; }
+  const e = ESTADO[estado];
+  /* com a Soleira aberta e um compromisso escolhido, a passagem ocupa o lugar dos caminhos */
+  if(soleiraAtiva()){ el.innerHTML = e.ajuda ? AJUDA_HTML : ""; return; }
+  el.innerHTML = (e.ajuda ? AJUDA_HTML : "")
+    + `<div class="caminhos">${e.caminhos.map(cartaoCaminho).join("")}</div>`
+    + `<p class="nota-cam">${e.nota ? fEsc(e.nota)+" " : ""}Se só der para o primeiro passo, já valeu. Nada aqui fica gravado.</p>`;
+}
+function escolherEstado(id, veioDoNaoSei){
+  estado = (estado===id && !veioDoNaoSei) ? null : id;
+  if(veioDoNaoSei) alternar("nsd", "bt-nsd", false);
+  desenharEstados(); desenharCaminhos();
+  if(!$("soleira").hidden) desenharSoleira();
+  if(veioDoNaoSei) $("caminhos").scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+function alternar(painel, botao, abrir){
+  $(painel).hidden = !abrir;
+  $(botao).setAttribute("aria-expanded", String(abrir));
+}
+
+/* "Não sei dizer": duas perguntas sobre o corpo, não sobre a emoção. Não diagnostica: só sugere. */
+let ns = {};
+function abrirNaoSei(){
+  const abrir = $("nsd").hidden;
+  alternar("nsd", "bt-nsd", abrir);
+  if(abrir){ ns = {}; desenharNaoSei(); }
+}
+function traduzir(r){
+  if(r.cabeca==="sim") return "disperso";
+  if(r.energia==="muita") return r.corpo==="apertado" ? "agitado" : "bem";
+  return r.corpo==="apertado" ? "pesado" : "cansado";
+}
+function responder(campo, valor){ ns = {...ns, [campo]:valor, naoE:false}; desenharNaoSei(); }
+function desenharNaoSei(){
+  const op = (campo, v, t) => `<button type="button" class="opc" aria-pressed="${ns[campo]===v}" onclick="responder('${campo}','${v}')">${t}</button>`;
+  let h = `<p>Tudo bem. Em vez de dar nome ao que sente, olhe para o corpo.</p>
+    <p class="q">Como está a sua energia?</p><div class="opcs">${op("energia","muita","Muita")}${op("energia","pouca","Pouca")}</div>`;
+  if(ns.energia) h += `<p class="q">E o corpo?</p><div class="opcs">${op("corpo","apertado","Apertado, tenso")}${op("corpo","largado","Largado, mole")}</div>`;
+  if(ns.energia && ns.corpo){
+    const e = ESTADO[traduzir(ns)];
+    h += `<p class="q">A cabeça está pulando de uma coisa para outra? <small class="miudo">Se quiser responder.</small></p>
+      <div class="opcs">${op("cabeca","sim","Sim")}${op("cabeca","nao","Não")}</div>
+      <div class="talvez">Pelo que você contou, talvez seja: <b>${fEsc(e.t.toLowerCase())}</b>.</div>`
+      + (ns.naoE
+        ? `<p>Então escolha acima a resposta que parece mais perto. Dá para trocar quando quiser.</p>`
+        : `<div class="opcs"><button type="button" class="bt tinta" onclick="escolherEstado('${e.id}',true)">Ver os caminhos</button><button type="button" class="bt" onclick="ns={...ns,naoE:true};desenharNaoSei()">Não é isso</button></div>`);
+  }
+  h += `<p class="miudo">Nem assim fica claro? Mexa o corpo 2 a 3 minutos e responda de novo: depois de mexer, fica mais fácil saber. Na Clareira: ⚙ → Baralho completo → naipe Despertar.</p>
+    <div class="opcs" style="margin-top:8px"><a class="bt" href="${url(POR_ID.clareira)}">Abrir a Clareira →</a>${ns.energia?`<button type="button" class="bt" onclick="ns={};desenharNaoSei()">Perguntar de novo</button>`:""}</div>`;
+  $("nsd").innerHTML = h;
+}
+
+/* Soleira: preciso fazer, mas não estou no meu melhor. Três tempos montados com peças (estado × compromisso). */
+const COMPROMISSOS = [
+  {id:"trabalhar", t:"Trabalhar", txt:"Escolha uma coisa só que você aceita fazer bem hoje. Fazer o mínimo bem vale mais que fingir o máximo.",
+   ponte:P("oficina","uma coisa bem-feita",5,"Em Ferramentas → Organizar o dia → Três coisas. Hoje, escreva uma só.")},
+  {id:"estudar", t:"Estudar", txt:"Uma lição curta, só para pegar o fio.",
+   ponte:P("claustro","uma lição curta",10,"No Pátio, a cela sugerida. Hoje, ela pode ser curta.")},
+  {id:"cuidar", t:"Cuidar de alguém", txt:"Pense num gesto pequeno e concreto que você pode fazer por essa pessoa hoje.",
+   ponte:P("jardim","um gesto",5,"Se a pessoa atravessa uma perda ou uma doença, a Sombra tem “Como consolar alguém”.")},
+  {id:"conversa", t:"Uma conversa ou um compromisso difícil", txt:"Cinco minutos para se preparar: o que depende de você, e o que não depende.",
+   ponte:P("oficina","Plantão",5,"Toque em Plantão e escolha “Antes de conversa difícil”.")}
+];
+const ACERTO = {
+  cansado: P("clareira","Despertar",5,"⚙ → Baralho completo → naipe Despertar. “Rodar as articulações” já basta."),
+  agitado: P("coxia","Camarim",5,"Toque em “Preciso descarregar” e escolha Camarim."),
+  pesado: P("mirante","uma prática de manhã",5,"Na aba Hoje, a prática da manhã."),
+  disperso: P("mirante","uma prática de atenção",5,"Na aba Hoje, a prática do dia.")
+};
+const NOITE = {ou:[P("coxia","soltar o dia no corpo",10,"No Palco, o Ensaio de hoje, ou o Camarim."),
+                   P("mirante","fechar com uma linha",2,"Na aba Hoje, a prática da noite.")]};
+let compromisso = null;
+function abrirSoleira(){
+  const abrir = $("soleira").hidden;
+  alternar("soleira", "bt-sol", abrir);
+  if(abrir) desenharSoleira();
+  desenharCaminhos();
+}
+function escolherCompromisso(id){ compromisso = (compromisso===id) ? null : id; desenharSoleira(); desenharCaminhos(); }
+function desenharSoleira(){
+  let h = `<p class="q">O que tem pela frente?</p><div class="opcs">${COMPROMISSOS.map(c =>
+    `<button type="button" class="opc" aria-pressed="${compromisso===c.id}" onclick="escolherCompromisso('${c.id}')">${fEsc(c.t)}</button>`).join("")}</div>`;
+  const c = COMPROMISSOS.find(x=>x.id===compromisso);
+  if(c && !estado){
+    h += `<p class="q">E como você está agora?</p><div class="opcs">${ESTADOS.map(e =>
+      `<button type="button" class="opc" onclick="escolherEstado('${e.id}')">${fEsc(e.t)}</button>`).join("")}</div>`;
+  } else if(c){
+    const a = ACERTO[estado];
+    h += `<p class="miudo">Você está: <b>${fEsc(ESTADO[estado].t.toLowerCase())}</b>. Para trocar, toque em outra resposta acima.</p>
+      <ol class="tempos">
+        <li><p class="rotulo">1 · Acertar o estado · 2 a 5 min, de pijama mesmo</p>
+          ${a ? `<ul class="passos">${htmlPasso(a, "", true)}</ul>` : `<p>Você já está de pé. Pode ir direto para a ponte.</p>`}</li>
+        <li><p class="rotulo">2 · A ponte · 5 min, ou no caminho</p><p>${fEsc(c.txt)}</p>
+          <ul class="passos">${htmlPasso(c.ponte, "", !a)}</ul></li>
+        <li><p class="rotulo">3 · À noite, se quiser</p><p>Soltar o dia no corpo, ou fechar com uma linha.</p>
+          <ul class="passos">${htmlPasso(NOITE, "", false)}</ul></li>
+      </ol>`;
+  }
+  if(c) h += `<div class="cuidado"><p>A ideia não é consertar o humor. É atravessar a porta. Acordar indisposto não é fracasso.</p>
+      <p>Se é doença de verdade, ou um esgotamento que se repete, o melhor pode ser ficar em casa ou procurar ajuda. Na Oficina, o Plantão tem “Esgotamento”.</p></div>`;
+  $("soleira").innerHTML = h;
+}
+
 /* ---------- novidades: lidas direto do index.html de cada app ---------- */
+/* As do próprio Largo ficam aqui e aparecem junto com as dos apps. */
+const NOTICIAS = [
+  {id:"2026-12-05-como-esta", titulo:"Como está hoje?", itens:[
+    "Nova pergunta no alto do Largo: diga como você está (agitado, cansado, pesado, disperso, com vontade de fazer algo ou bem) e veja dois caminhos, com o tempo de cada um.",
+    "Não sabe dizer? Duas perguntas sobre o corpo ajudam a achar a resposta.",
+    "Tem algo pela frente que precisa fazer, mas não está no seu melhor? A Soleira monta a passagem: acertar o estado, a ponte para o compromisso e, se quiser, a volta à noite.",
+    "Nada fica gravado."
+  ]}
+];
+const LARGO = {id:"largo", nome:"Largo", cor:"var(--ink)"};
 const CHAVE_NOTI = "largo-noticias";
 function lerNoticias(html){
   const m = html.match(/\nconst NOTICIAS\s*=\s*(\[[\s\S]*?\n\]);/);
@@ -727,7 +967,7 @@ function desenharNovas(por){
   const todas = [];
   /* a mesma notícia em vários apps (mesmo título) aparece uma vez só, como "Todos os apps" */
   const porTitulo = {};
-  for(const a of APPS) for(const n of (por[a.id]||[])){
+  for(const a of [LARGO, ...APPS]) for(const n of (a===LARGO ? NOTICIAS : (por[a.id]||[]))){
     const k = n.titulo;
     if(porTitulo[k]){ porTitulo[k].todos = true; if(n.id > porTitulo[k].n.id) porTitulo[k].n = n; continue; }
     porTitulo[k] = {a, n}; todas.push(porTitulo[k]);
@@ -737,7 +977,7 @@ function desenharNovas(por){
   if(!todas.length){ el.innerHTML = `<p class="nota">Não consegui buscar as novidades agora. Elas aparecem quando houver internet.</p>`; return; }
   const vistas = mostrarTodas ? todas : todas.slice(0,5);
   el.innerHTML = vistas.map(({a,n,todos},i)=>`<article class="nova" style="--c:${todos?"var(--ink)":a.noite?"#B86E0E":a.cor}">
-      <header><img src="${todos?"icone.svg":img(a)}" alt=""><b>${todos?"Todos os apps":fEsc(a.nome)}</b><span>· ${fEsc(dataBonita(n.id))}</span></header>
+      <header><img src="${todos||a===LARGO?"icone.svg":img(a)}" alt=""><b>${todos?"Todos os apps":fEsc(a.nome)}</b><span>· ${fEsc(dataBonita(n.id))}</span></header>
       <h3>${fEsc(n.titulo)}</h3>
       ${i<2 ? `<ul>${(n.itens||[]).map(t=>`<li>${fEsc(t)}</li>`).join("")}</ul>`
             : `<details><summary>Ver o que mudou</summary><ul>${(n.itens||[]).map(t=>`<li>${fEsc(t)}</li>`).join("")}</ul></details>`}
@@ -756,7 +996,7 @@ async function buscarNovas(){
   desenharNovas(ultimas);
 }
 
-desenharChips(); desenharApps(); buscarNovas();
+desenharEstados(); desenharChips(); desenharApps(); buscarNovas();
 if("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>
 </body>
