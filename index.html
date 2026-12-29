@@ -87,6 +87,7 @@
 .f-mao.mini .fc-passo{display:none}
 .f-carta.feita{filter:saturate(.4)}
 .f-carta.feita>*{opacity:.75}
+.f-carta.feita,.f-mao.mini .f-carta.feita{padding-bottom:24px}
 .f-carta.feita::after{content:"✓";position:absolute;right:10px;bottom:4px;font-size:20px;color:var(--c);font-weight:700}
 .f-carta.fechada{cursor:default;box-shadow:none;background:transparent;border-style:dashed}
 .f-carta.fechada>*{opacity:.5}
@@ -670,7 +671,7 @@ const APPS = [
    comeco:"", simbolo:'<ellipse cx="12" cy="6" rx="7" ry="2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 13a2 2 0 1 0 4 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'},
   {id:"morada", nome:"Morada", rua:"Casa", cor:"#6b5a3d", fundo:"#f2ede4", fechado:true, selo:"Um dia",
    lema:"A casa, o dia e os ciclos.",
-   serve:"A vida prática dentro de casa: o bem-estar do lugar onde se mora, o fluxo do dia, um almanaque dos ciclos da natureza e dos ciclos pessoais, e a preparação para os imprevistos (água, despensa, apagão).",
+   serve:"A vida prática dentro de casa: o bem-estar do lugar onde se mora, o fluxo do dia, as plantas e o quintal, os bichos, o embelezamento da casa, um almanaque dos ciclos da natureza e dos ciclos pessoais, e a preparação para os imprevistos (água, despensa, apagão).",
    quem:"Quem cuida de uma casa, sozinho ou com outras pessoas.",
    como:"Ainda está sendo pensado.",
    comeco:"", simbolo:'<path d="M4 11l8-6 8 6M6 9.5V20h12V9.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 20v-5h4v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'},
